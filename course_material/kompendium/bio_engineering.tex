@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb}   % math
+\usepackage{siunitx}            % SI units, e.g. \SI{9.81}{m/s^2}
+\usepackage{graphicx}           % figures
+\usepackage{booktabs}           % nice tables
+\usepackage{hyperref}           % clickable links / TOC
+\usepackage{xcolor}
+\usepackage{mdframed}           % boxes for facts / formulas
+
+% ---------- Handy environments ----------
+% A box to highlight a key formula or fact
+\newmdenv[
+  linecolor=black!30,
+  backgroundcolor=black!3,
+  roundcorner=4pt,
+  skipabove=8pt,
+  skipbelow=8pt
+]{keybox}
+
+% ---------- Document metadata ----------
+\title{Bio Engineering \\ \large Exam Compendium}
+\author{Mads Haakonsson}
+\date{7th Semester}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% =====================================================
+\section{Notes}
+% =====================================================
+% Collect general notes and explanations here.
+
+\subsection{Topic 1}
+Write notes here.
+
+
+% =====================================================
+\section{Formulas}
+% =====================================================
+% Collect key formulas here. Use the keybox for the important ones.
+
+\begin{keybox}
+\textbf{Example formula}
+\[
+  E = m c^2
+\]
+\end{keybox}
+
+
+% =====================================================
+\section{Facts \& Definitions}
+% =====================================================
+% Quick facts, constants, and definitions to memorise.
+
+\begin{itemize}
+  \item Example fact: \dots
+\end{itemize}
+
+
+% =====================================================
+\section{Constants}
+% =====================================================
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Name & Symbol & Value \\
+\midrule
+Avogadro's number & $N_A$ & \SI{6.022e23}{mol^{-1}} \\
+Gas constant      & $R$   & \SI{8.314}{J/(mol.K)} \\
+\bottomrule
+\end{tabular}
+\caption{Useful constants.}
+\end{table}
+
+
+\end{document}
