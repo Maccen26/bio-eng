@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioengineering Course Map</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .weeks { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .wk { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 14px 16px; }
+  .wk h3 { margin: 0 0 .2em; font-size: 1.05rem; }
+  .wk .n { font-family: var(--sans); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .wk p { font-size: .9rem; color: var(--muted); margin: .3em 0 .7em; }
+  .wk .links { font-family: var(--sans); font-size: .85rem; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .plan td:first-child { white-space: nowrap; font-family: var(--sans); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">27020 Bioengineering · Start here</p>
+<h1>Course map</h1>
+<p class="lede">Each week has two parts. The <b>interactive lesson</b> is for desk time: a clickable concept map, calculators and a quiz. The <b>audio guide</b> is for walks: you paste it into Claude voice mode and get examined orally.</p>
+
+<div class="weeks">
+  <div class="wk"><div class="n">Week 1</div><h3>Physical principles of life</h3><p>Equilibrium vs. steady state, energy & ATP, water, RNA world · diffusion, osmosis, capillarity, flow, membrane capacitor.</p>
+    <div class="links"><a href="../lessons/0001-week-1-physics-of-life.html">Interactive lesson</a><a href="../audio/week-1-physics-of-life.md">Audio guide</a><a href="formula-sheet.html#w1">Formulas</a></div></div>
+  <div class="wk"><div class="n">Week 2</div><h3>DNA, central dogma & information</h3><p>Replication, PCR, sequencing, translation, kinetic proofreading, lac operon, epigenetics, CRISPR · encodings, ORFs, bits.</p>
+    <div class="links"><a href="../lessons/0002-week-2-dna-and-information.html">Interactive lesson</a><a href="../audio/week-2-dna-and-information.md">Audio guide</a><a href="formula-sheet.html#w2">Formulas</a></div></div>
+  <div class="wk"><div class="n">Week 3</div><h3>Proteins</h3><p>Folding, IDPs, allostery, enzymes, directed evolution, antibodies, nanobodies, phage display, PROTACs · HP, m/z, rate ratios, entropic springs.</p>
+    <div class="links"><a href="../lessons/0003-week-3-proteins.html">Interactive lesson</a><a href="../audio/week-3-proteins.md">Audio guide</a><a href="formula-sheet.html#w3">Formulas</a></div></div>
+  <div class="wk"><div class="n">Week 4</div><h3>Evolution & ecology</h3><p>LUCA, alignment, mutations, HGT, viruses, ALE, biomass, de-extinction, gene drives, N & CH₄ · mutation effects.</p>
+    <div class="links"><a href="../lessons/0004-week-4-evolution-and-ecology.html">Interactive lesson</a><a href="../audio/week-4-evolution-and-ecology.md">Audio guide</a><a href="formula-sheet.html#w4">Rules</a></div></div>
+  <div class="wk"><div class="n">Week 5</div><h3>Microbiology</h3><p>Prokaryotes, rRNA clock, heterogeneity, gene transfer, biofilms, antibiotic resistance, ocean CO₂, biogas · growth maths.</p>
+    <div class="links"><a href="../lessons/0005-week-5-microbiology.html">Interactive lesson</a><a href="../audio/week-5-microbiology.md">Audio guide</a><a href="formula-sheet.html#w5">Formulas</a></div></div>
+  <div class="wk"><div class="n">Week 6</div><h3>AI & big data in biology</h3><p>Omics data, ML paradigms, splits, overfitting, attention, transfer learning, diffusion, AlphaFold, de novo design.</p>
+    <div class="links"><a href="../lessons/0006-week-6-ai-and-big-data.html">Interactive lesson</a><a href="../audio/week-6-ai-and-big-data.md">Audio guide</a></div></div>
+</div>
+
+<h2>How to study with this</h2>
+<p>Feeling that you know something right after re-reading it is <i>fluency</i>, and it fades. What lasts is built by <b>retrieval</b> (answering from memory), <b>spacing</b> (returning after a delay) and <b>interleaving</b> (mixing weeks). So every week's loop is:</p>
+<div class="table-wrap"><table class="plan">
+<tr><th>When</th><th>What</th></tr>
+<tr><td>Day 0 (desk)</td><td>Interactive lesson: explore the map, play with the widgets, do the quiz.</td></tr>
+<tr><td>Day 1 (walk)</td><td>Audio guide in <i>walkthrough</i> mode, then <i>exam drill</i>.</td></tr>
+<tr><td>Day 3 (desk)</td><td>Lesson map in <b>recall mode</b>. Redo the exercise sheet without the notebook.</td></tr>
+<tr><td>Day 7 (walk)</td><td>Audio guide, <i>rapid fire</i> + <i>teach-back</i>. Note your three weakest points.</td></tr>
+<tr><td>Weekly</td><td>Interleave: ask Claude for a mixed quiz across all weeks done so far, mostly from your weak points.</td></tr>
+</table></div>
+
+<div class="ask"><b>Your teacher is in the terminal.</b> Whenever something is unclear, ask Claude. Tell it what you got wrong in the quizzes so it can record what you have learned and pick what to teach next.</div>
+
+<h2>Reference</h2>
+<div class="next">
+  <a href="formula-sheet.html"><b>Reference</b>Formula sheet (printable)</a>
+  <a href="../MISSION.md"><b>Why</b>Mission</a>
+  <a href="../RESOURCES.md"><b>Sources</b>Resources</a>
+</div>
+</main>
+</body>
+</html>

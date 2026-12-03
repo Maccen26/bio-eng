@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2 · DNA and Information</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+<nav class="crumbs"><a href="../reference/course-map.html">Course map</a><a href="0001-week-1-physics-of-life.html">← Week 1</a><a href="../reference/formula-sheet.html#w2">Formula sheet</a><a href="../audio/week-2-dna-and-information.md">Audio guide</a><a href="0003-week-3-proteins.html">Next: Week 3 →</a></nav>
+
+<p class="kicker">27020 Bioengineering · Week 2 · Lesson 0002</p>
+<h1>The central dogma and the information in a cell</h1>
+<p class="lede">DNA is digital: four letters, read in triplets. Most BIO2 exam calculations are about counting, either sequences, reading frames or bits.</p>
+
+<div class="win"><strong>Your win from this lesson</strong>Trace information from DNA to protein, explain how it is copied, read, edited and regulated, and do the BIO2 counting problems: encodings, ORFs, alternative codes, PCR and bytes.</div>
+
+<h2>1 · The map</h2>
+<p><b>Pass 1:</b> explore from the centre outwards. <b>Pass 2:</b> recall mode, saying each answer out loud before you reveal it.</p>
+<div class="legend"><span class="l-core">central idea</span><span class="l-quant">calculate</span><span class="l-qual">explain</span></div>
+<div id="map"></div>
+
+<h2>2 · Play with the numbers</h2>
+<div id="widgets"></div>
+
+<h2>3 · Retrieval check</h2>
+<div id="quiz"></div>
+
+<h2>4 · Go deeper</h2>
+<div class="callout"><b>Primary source:</b> <a href="../course_material/knowlede_from_course/week_2/BIO2_pdf_withcomments.pdf#page=6" target="_blank">BIO2 slides with speaker notes</a>. The summary slides (p.60 and p.92) are the lecture compressed. Then redo <a href="../course_material/knowlede_from_course/week_2/Exercises_BIO2_Autumn2026.pdf" target="_blank">the exercises</a>; the codon table is in the appendix. For depth, see <i>Molecular Biology of the Cell</i> (Alberts, free on the <a href="https://www.ncbi.nlm.nih.gov/books/NBK21054/" target="_blank">NCBI Bookshelf</a>), chapters on DNA replication and on gene expression.</div>
+<div class="ask"><b>Ask your teacher.</b> Ask Claude anything that isn't clear, for example "why is the stop codon not counted in the ORF length?" or "walk me through the lac operon with glucose and lactose both present".</div>
+<div class="next">
+  <a href="0001-week-1-physics-of-life.html"><b>Previous</b>Week 1 · Physics of life</a>
+  <a href="../audio/week-2-dna-and-information.md"><b>Audio</b>Week 2 talk-it-through guide</a>
+  <a href="0003-week-3-proteins.html"><b>Next lesson</b>Week 3 · Proteins</a>
+</div>
+</main>
+
+<script src="../assets/concept-map.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/bio.js"></script>
+<script>
+const PDF = "../course_material/knowlede_from_course/week_2/BIO2_pdf_withcomments.pdf";
+const EX = "../course_material/knowlede_from_course/week_2/Exercises_BIO2_Autumn2026.pdf";
+const s = p => [`BIO2 slides p.${p}`, `${PDF}#page=${p}`];
+const ex = q => [`Exercise ${q}`, EX];
+
+ConceptMap.render(document.getElementById("map"), {
+  id: "week2", height: 660,
+  nodes: [
+    { id: "dogma", label: "Central dogma: DNA → RNA → protein", x: 50, y: 7, kind: "core",
+      body: `<p>Information flows <b>DNA → RNA → protein</b>. DNA can be <b>replicated</b>, copied into RNA by <b>transcription</b>, and RNA is turned into protein by <b>translation</b>. Information never flows back from protein to RNA or DNA.</p><p>Both transcription and translation contain energy-consuming proofreading. (Viruses add extra arrows, such as RNA→RNA and RNA→DNA; see week 4.)</p>`,
+      src: [s(7)] },
+    { id: "geno", label: "Genotype vs. phenotype", x: 13, y: 21, kind: "qual",
+      body: `<p><b>Genotype</b>: the <i>digital</i> information stored in an organism's genes (its DNA sequence).</p><p><b>Phenotype</b>: the organism's observable, <i>analog</i> characteristics (shape, size, behaviour). These come from the genotype <i>together with</i> the environment and history. Identical twins share a genotype but can be told apart.</p>`,
+      src: [s(6)] },
+    { id: "dna", label: "DNA double helix & base pairing", x: 13, y: 35, kind: "qual",
+      body: `<p>A nucleotide is a <b>base + deoxyribose + phosphate</b>. The backbone is held together by <b>phosphodiester bonds</b>, and the two strands are held together by <b>hydrogen bonds</b> between bases: <b>A–T</b> and <b>G–C</b>.</p><p>The strands are <b>antiparallel</b>: 5′-ATGC-3′ pairs with 3′-TACG-5′. Because each strand determines the other, the double helix is its own copying template, which is why its 1953 structure immediately suggested the copying mechanism.</p><p>Base pairing means %A = %T and %G = %C, so 30% A → 20% G. The same pairing rules let you design DNA nanostructures (DNA origami).</p>`,
+      src: [s(8), s(9)] },
+    { id: "compact", label: "Compaction: histones & chromatin", x: 13, y: 49, kind: "qual",
+      body: `<p>DNA is a negatively charged polymer (<b>polyelectrolyte</b>) that would normally form an expanded random coil. Yet each human cell holds <b>~2 m</b> of DNA in a nucleus a few µm across.</p><p><b>Histones</b> are strongly positively charged proteins that DNA wraps around, forming <b>chromatin</b>. <b>Euchromatin</b> is loosely packed and accessible for transcription. <b>Heterochromatin</b> is densely packed.</p>`,
+      src: [s(10), s(11)] },
+    { id: "repl", label: "Replication: 5′→3′, very accurate", x: 13, y: 63, kind: "qual",
+      body: `<p>The two strands are separated, and each serves as the template for a new complementary strand. Polymerases only build in the <b>5′→3′ direction</b>.</p><p>The error rate is <b>very low</b> while the speed stays high. That accuracy is essential for keeping the stored information stable.</p>`,
+      src: [s(12), s(13)] },
+    { id: "pcr", label: "PCR: N = N₀ · 2ⁿ", x: 13, y: 77, kind: "quant",
+      body: `<p>Polymerase chain reaction: heat to separate the strands, cool so that <b>primers</b> bind, then a heat-stable polymerase (Taq) extends them. Each cycle <b>doubles</b> the target, so <code>N = N₀·2ⁿ</code> (30 cycles ≈ 10⁹×).</p><p>Uses: <b>detecting whether a specific sequence is present</b> (the COVID test: the primers match the viral sequence, so amplification only happens if the virus is there) and <b>amplifying trace amounts</b> of DNA.</p>`,
+      src: [s(16)] },
+    { id: "seq", label: "Sequencing: synthesis & nanopore", x: 13, y: 91, kind: "qual",
+      body: `<p>There have been three generations:</p><ol><li><b>Chain termination</b> (Sanger): fragments of different lengths are separated.</li><li><b>Sequencing by synthesis</b>: a complementary strand is built, and each added nucleotide is read by its <b>fluorescent colour</b>.</li><li><b>Nanopore</b>: a long DNA strand is pulled through a tiny pore, and the <b>change in ionic current</b> as each base passes identifies it. This gives <b>long reads</b>.</li></ol><p>Personal genetic data is valuable, so be careful who you give it to.</p>`,
+      src: [s(17), s(19), s(21)] },
+    { id: "rna", label: "DNA vs. RNA: chemistry & roles", x: 37, y: 21, kind: "qual",
+      body: `<p><b>Chemistry:</b> RNA's ribose has an <b>OH group on carbon 2′</b>, which DNA's deoxyribose lacks. RNA has <b>uracil (U)</b> instead of thymine (T).</p><p><b>Roles:</b> DNA is for <b>long-term storage</b> (stable, highly error-corrected). RNA is for <b>short-term messaging</b>, making a given protein at a given time. RNA is less stable, both intrinsically and because RNases are everywhere. Types: mRNA, tRNA, rRNA, snRNA.</p><p><b>mRNA vaccines</b> deliver the "recipe" for an antigen. The cell makes the protein and the immune system responds. mRNA is short-lived, which is challenging but safe.</p>`,
+      src: [s(25), s(26), s(27), s(36), s(37)] },
+    { id: "transl", label: "Translation at the ribosome", x: 37, y: 35, kind: "qual",
+      body: `<p>The <b>ribosome</b>, a molecular machine, reads mRNA <b>codons</b>. tRNAs bring the matching amino acids, and the chain is built one amino acid at a time.</p><p>Start codon <b>AUG</b> (Met). Stop codons <b>UAA, UAG, UGA</b>. AUG also codes for Met inside proteins, and some codons are rarely used in some organisms (codon bias).</p>`,
+      src: [s(28), s(31)] },
+    { id: "code", label: "The genetic code: 64 triplets → 20 aa", x: 37, y: 49, kind: "quant",
+      body: `<p>To encode 20 amino acids you need codons of at least 3 nucleotides: 4² = 16 is too few, 4³ = 64 is enough. The code is <b>redundant</b>: 61 sense codons + 3 stops.</p><p><b>Alternative codes:</b> with n bases and codon length L you have nᴸ codons. Find the smallest L with nᴸ ≥ 20. For 2 bases: 2⁴ = 16 &lt; 20 ≤ 2⁵ = 32, so <b>L = 5</b>.</p><p><b>Counting encodings:</b> multiply the number of codons for each position, <i>including the stop codon (3)</i>. MVRVAINGFG* → 1·4·6·4·4·3·2·4·2·4·3 = <b>221 184</b> DNA sequences.</p>`,
+      src: [s(30), ex(1), ex(3)] },
+    { id: "orf", label: "Open reading frames by chance", x: 37, y: 63, kind: "quant",
+      body: `<p>An ORF is ATG … (same frame) … stop. Probability of one of exactly L amino acids in random DNA:</p><p><code>P = (1/64) · (61/64)^(L−1) · (3/64)</code></p><p>Expected number ≈ <b>2 strands × genome length × P</b>. For 4 Mbp: ~1500 chance ORFs of 30 aa, but only ~0.003 of 300 aa. <b>So a long ORF is almost certainly a real gene.</b></p><p>To find ORFs by hand: locate each ATG, step in triplets to TAA, TAG or TGA, and count amino acids, not nucleotides (the stop codon is not translated).</p>`,
+      src: [ex(2)] },
+    { id: "kpr", label: "Kinetic proofreading", x: 37, y: 77, kind: "qual",
+      body: `<p>Equilibrium binding alone would give error rate <code>P_err/P_corr = e^(−(ε_err − ε_corr)/k_BT)</code> ≈ <b>0.1</b> from the H-bond energy differences. Real translation reaches ≈ <b>10⁻⁴</b>.</p><p>The trick is a <b>high-energy intermediate</b> (GTP hydrolysis), which adds a second checkpoint where a wrong tRNA can fall off. Error ≈ e<sup>−2Δε/k_BT</sup>, and each extra step adds more specificity. <b>Lowering the error rate costs energy.</b></p>`,
+      src: [s(32), s(33)] },
+    { id: "div", label: "Sequence space: 4ⁿ vs. 20ⁿ", x: 63, y: 49, kind: "quant",
+      body: `<p>Distinct sequences of length n: DNA/RNA <code>4ⁿ</code>, protein <code>20ⁿ</code>.</p><p>Ordering example: DNA length 3 (64) &lt; protein length 2 (400) &lt; DNA length 5 (1024) &lt; protein length 4 (160 000).</p><p>Protein sequence space grows much faster, which is part of how "digital" DNA becomes "analog" protein complexity.</p>`,
+      src: [ex(3)] },
+    { id: "info", label: "Information content: 2 bits per nt", x: 63, y: 63, kind: "quant",
+      body: `<p>A symbol with N possible values needs log₂N bits: <b>2 bits/nucleotide</b>, <b>5 bits/amino acid</b> (2⁵ = 32 ≥ 20). A copy number up to N needs ⌈log₂N⌉ bits. 8 bits = 1 byte.</p><p>E. coli genome: 4.6×10⁶ bp × 2 bits = <b>1.15 MB</b>. In 1 µm³ that is ~10¹⁵ GB/m³. Human: 6.3×10⁹ bp ≈ <b>1.6 GB</b>.</p>`,
+      src: [ex(4)] },
+    { id: "sizes", label: "Genome, transcriptome, proteome, metabolome", x: 63, y: 77, kind: "quant",
+      body: `<p>E. coli rough numbers (exercise 4):</p><ul><li><b>Genome</b>: 4.6 Mbp, ~4400 protein genes, ≈1.2 MB</li><li><b>Transcriptome</b>: ~1800 mRNAs at once, ≤3 copies, ~1000 nt, ≈0.45 MB</li><li><b>Proteome</b>: ~2300 proteins expressed, ~3×10⁶ molecules, ≈0.4 MB</li><li><b>Ribosomes</b>: 9×10⁸ aa per 24 min at 15 aa/s → <b>~4×10⁴</b>, far more than mRNAs, because many ribosomes translate one mRNA at once</li><li><b>Metabolome</b>: 10⁸ → 100 molecules per µm³ ≈ 0.17 M → 0.17 µM, ≈0.4 kB</li></ul><p>So the DNA is not the only information in a cell: an organism can't be rebuilt from DNA alone.</p>`,
+      src: [ex("4c–4f")] },
+    { id: "store", label: "DNA as a data-storage medium", x: 63, y: 91, kind: "qual",
+      body: `<p><b>Advantages:</b> enormous data density (≈10¹⁵ GB/m³ in a cell) and stability. Our ability to read and write DNA is improving faster than computing technology.</p><p><b>Disadvantages:</b> it is <b>not yet economically competitive</b>, because writing and reading are slow and costly. That may change towards the end of the decade.</p>`,
+      src: [s(59), s(60)] },
+    { id: "reg", label: "Why regulate gene expression?", x: 87, y: 21, kind: "qual",
+      body: `<p>Not every cell needs every protein all the time. Specialised cells need only a subset, and making unneeded proteins wastes energy.</p><p>Genes are <b>positively</b> regulated (an activator recruits RNA polymerase to the promoter) or <b>negatively</b> regulated (a repressor blocks it). Only if RNA polymerase binds the promoter is the gene transcribed.</p>`,
+      src: [s(42), s(60)] },
+    { id: "tf", label: "Transcription factors", x: 87, y: 35, kind: "qual",
+      body: `<p><b>Transcription factors (TFs)</b> are proteins that regulate gene expression by binding DNA, deciding whether and where RNA polymerase transcribes. One TF can control many genes. For example, a single drought-stress signal makes one TF that acts on many genes.</p><p>In eukaryotes, regulation happens at every step of the central dogma, including <b>splicing</b> (introns are cut out, exons kept).</p>`,
+      src: [s(51), s(55)] },
+    { id: "lac", label: "The lac operon", x: 87, y: 49, kind: "qual",
+      body: `<p>An <b>operon</b> is a cluster of genes with related functions that are transcribed together.</p><ul><li><b>No lactose</b> → repressor sits on the operator → <b>off</b></li><li><b>Lactose</b> → allolactose binds the repressor, which lets go</li><li><b>Low glucose</b> → cAMP high → cAMP–CRP <b>activates</b> → strong transcription</li><li><b>Glucose + lactose</b> → cAMP low → no activator → only <b>weak</b> transcription (glucose is preferred)</li></ul>`,
+      src: [s(44), s(46)] },
+    { id: "epi", label: "Epigenetics", x: 87, y: 63, kind: "qual",
+      body: `<p><b>Changes in gene expression controlled by factors other than the DNA sequence</b>, mainly:</p><ul><li><b>DNA methylation</b> (on cytosine), which generally silences genes</li><li><b>Histone acetylation</b>, which loosens chromatin and allows transcription</li></ul>`,
+      src: [s(58), s(60)] },
+    { id: "crispr", label: "Recombinant DNA & CRISPR-Cas", x: 87, y: 77, kind: "qual",
+      body: `<p><b>Classical:</b> restriction enzymes cut out defined pieces of DNA, ligase joins them into a plasmid, the plasmid gets into cells (heat shock for bacteria, electroporation for eukaryotes), and a selectable marker (e.g. ampicillin resistance) picks out the cells that took it up.</p><p><b>CRISPR-Cas</b> is part of the <b>adaptive immune system of bacteria</b>. Cas, guided by an RNA, cuts <b>any chosen DNA sequence at a precise location</b>, which makes gene editing easy and reliable. Editing the human <b>germline</b> is considered unethical because the changes are heritable (He Jiankui).</p>`,
+      src: [s(66), s(70), s(75)] },
+    { id: "synbio", label: "Cell factories, GMOs, synthetic biology", x: 87, y: 91, kind: "qual",
+      body: `<p><b>Cell factories</b>: insulin used to come from pig pancreas and is now made by microbes (Novo Nordisk, Novonesis). <b>GMOs</b>: β-carotene "golden" rice, salt-tolerant tomatoes. <b>Synthetic biology</b> makes biology an engineering discipline (iGEM, a microbial supply chain for the cancer drug vinblastine).</p>`,
+      src: [s(79), s(80), s(89), s(92)] },
+  ],
+  edges: [
+    ["dogma", "geno"], ["dogma", "dna"], ["dogma", "rna"], ["dogma", "reg"], ["geno", "dna"],
+    ["dna", "compact"], ["dna", "repl"], ["repl", "pcr"], ["pcr", "seq"], ["dna", "rna", "transcription"],
+    ["rna", "transl"], ["transl", "code"], ["code", "orf"], ["code", "div"], ["div", "info"],
+    ["info", "sizes"], ["info", "store"], ["transl", "kpr"], ["reg", "tf"], ["tf", "lac"], ["tf", "epi"],
+    ["compact", "epi", "histones"], ["epi", "crispr"], ["crispr", "synbio"]
+  ]
+});
+
+const W = document.getElementById("widgets");
+
+// Translator + ORF finder (uses the shared Bio toolkit)
+(function () {
+  const box = document.createElement("div"); box.className = "bio";
+  box.innerHTML = `<h3>Translator & ORF finder (Exercise 2d sequence pre-loaded)</h3>
+    <div class="lbl">DNA coding strand (U is converted to T automatically)</div>
+    <textarea rows="3" id="orfseq">TTGTATGAGTGTGTCTACCGCCAAGAGGTCGCTGGATGTCGTTTCTCCGGGTTCATTAGCGGAGTTTGAGGGTTCAAAATCTCGTCACGATGAAAAGAAGTAGGCTACTTTA</textarea>
+    <p class="small">Try it by hand first: find each ATG, step in triplets to a stop. Then check here.</p>
+    <button id="orfgo">Find ORFs</button><div id="orfout"></div>`;
+  W.appendChild(box);
+  Bio.injectCss();
+  document.getElementById("orfgo").onclick = () => {
+    const seq = document.getElementById("orfseq").value, found = Bio.orfs(seq);
+    document.getElementById("orfout").innerHTML = found.length
+      ? found.map(o => { const t = Bio.translate(seq.toUpperCase().replace(/U/g, "T").replace(/[^ACGT]/g, "").slice(o.start - 1)).aa;
+          return `<div class="verdict">Frame ${o.frame}, ATG at position ${o.start}: <b>${o.length_aa} amino acids</b> → <code>${t.split("*")[0]}*</code></div>`; }).join("")
+      : `<div class="verdict">No complete ORF (ATG … stop) found.</div>`;
+  };
+})();
+
+Widget.formula(W, {
+  title: "Alternative genetic codes",
+  formula: "number of codons = n<sup>L</sup> ; need n<sup>L</sup> ≥ 20 (+ stop)",
+  inputs: [
+    { id: "n", label: "number of distinct bases n", min: 2, max: 8, value: 4, step: 1 },
+    { id: "L", label: "codon length L", min: 1, max: 6, value: 3, step: 1 },
+  ],
+  compute: v => { const N = v.n ** v.L, Lmin = Math.ceil(Math.log(20) / Math.log(v.n) - 1e-9);
+    return [{ label: "codons available", value: N }, { label: "enough for 20 aa?", value: N >= 20 ? "yes" : "no" }, { label: "shortest working L for this n", value: Lmin }]; },
+});
+Widget.formula(W, {
+  title: "Chance ORFs in random DNA",
+  formula: "P = (1/64)(61/64)<sup>L−1</sup>(3/64) ; expected ≈ 2 × genome length × P",
+  inputs: [
+    { id: "L", label: "ORF length L", unit: "aa", min: 10, max: 1000, value: 30, log: true, step: 1 },
+    { id: "G", label: "genome length", unit: "bp", min: 1e3, max: 1e10, value: 4e6, log: true },
+  ],
+  compute: v => { const P = (1 / 64) * (61 / 64) ** (v.L - 1) * (3 / 64);
+    return [{ label: "P (one start position, one frame)", value: P }, { label: "expected chance ORFs", value: 2 * v.G * P }]; },
+  note: "Exercise 2: 30 aa → ~1500 in 4 Mbp; 300 aa → ~0.003."
+});
+Widget.formula(W, {
+  title: "PCR amplification",
+  formula: "N = N₀ · (1 + efficiency)<sup>cycles</sup>   (perfect: N₀ · 2ⁿ)",
+  inputs: [
+    { id: "N0", label: "starting copies N₀", min: 1, max: 1e6, value: 10, log: true, step: 1 },
+    { id: "n", label: "cycles", min: 0, max: 45, value: 30, step: 1 },
+    { id: "e", label: "efficiency per cycle", min: 0.5, max: 1, value: 1 },
+  ],
+  compute: v => [{ label: "copies after PCR", value: v.N0 * (1 + v.e) ** v.n }],
+});
+Widget.formula(W, {
+  title: "How much information is in a genome?",
+  formula: "bits = 2 × base pairs ; bytes = bits / 8",
+  inputs: [
+    { id: "bp", label: "genome size", unit: "bp", min: 1e3, max: 1e10, value: 4.6e6, log: true },
+    { id: "V", label: "volume it occupies", unit: "µm³", min: 0.1, max: 1e5, value: 1, log: true },
+  ],
+  compute: v => { const B = v.bp * 2 / 8;
+    return [{ label: "bytes", value: B }, { label: "GB", value: B / 1e9 }, { label: "data density", value: B / 1e9 / (v.V * 1e-18), unit: "GB/m³" }]; },
+  note: "Human: 6.3×10⁹ bp. Cell (50 µm sphere) ≈ 65 000 µm³, nucleus (10 µm) ≈ 520 µm³, so the density goes up 125× in the nucleus."
+});
+
+Quiz.render(document.getElementById("quiz"), [
+  { type: "num", q: "How many different DNA sequences encode the peptide M H K W * ? (Codons: M 1, H 2, K 2, W 1, stop 3)", answer: 12, tol: 0.01,
+    why: "Multiply the choices at each position: 1·2·2·1·3 = 12. Don't forget the stop codon." },
+  { type: "mc", q: "What is the chemical difference between DNA and RNA?",
+    options: ["DNA has a 2′-OH group and uracil instead of thymine", "RNA lacks the phosphate group and uses thymine not uracil", "RNA forms the double helix while DNA stays mostly single-stranded", "RNA has a 2′-OH group and uracil instead of thymine"],
+    answer: 3, why: "RNA's ribose carries an OH at carbon 2′ (deoxyribose lacks it) and uses U instead of T (slide p.26). The 2′-OH also makes RNA less stable." },
+  { type: "num", q: "Probability that a random DNA stretch (one frame) contains an ORF of exactly 100 amino acids?", answer: 6.32e-6,
+    why: "(1/64)·(61/64)⁹⁹·(3/64) ≈ 6.3×10⁻⁶." },
+  { type: "num", q: "A perfect PCR starts from 10 copies. How many copies after 25 cycles?", answer: 3.36e8,
+    why: "10 · 2²⁵ ≈ 3.4×10⁸. Exponential: every cycle doubles." },
+  { type: "num", q: "A genetic code with only 3 distinct bases must still encode 20 amino acids. Minimum codon length?", answer: 3, tol: 0.01,
+    why: "3² = 9 < 20 ≤ 3³ = 27, so codons must be 3 long." },
+  { type: "mc", q: "In <i>E. coli</i>, glucose is absent and lactose is present. What happens at the lac operon?",
+    options: ["Repressor stays bound to the operator: no transcription", "Lactose binds RNA polymerase directly and blocks transcription", "Repressor is released and CRP–cAMP activates: strong transcription", "Repressor is released but no activator: weak transcription"],
+    answer: 2, why: "Allolactose releases the repressor, and low glucose → high cAMP → CRP activates. With glucose present too, cAMP is low and transcription stays weak." },
+  { type: "num", q: "How many bytes are needed to store a 1 Mbp genome (2 bits per nucleotide)?", answer: 2.5e5,
+    why: "10⁶ × 2 bits = 2×10⁶ bits = 2.5×10⁵ bytes ≈ 0.25 MB." },
+  { type: "num", q: "A DNA sample contains 30% adenine. What percentage is guanine?", answer: 20, unit: "%", tol: 0.01,
+    why: "A = T = 30%, so G + C = 40%, and G = C = 20%." },
+  { type: "recall", q: "What is kinetic proofreading, and why does it exist?",
+    answer: "<p>Equilibrium binding differences between correct and wrong tRNA would only give ~10% errors. By inserting an extra, <b>energy-consuming (GTP) intermediate step</b>, the ribosome gets a <b>second chance to reject</b> a wrong tRNA, so the error rate drops to ~10⁻⁴. Accuracy costs free energy (p.32–33).</p>" },
+  { type: "recall", q: "E. coli needs ~4×10⁴ ribosomes but has only ~1800 mRNAs at a time. How is that possible?",
+    answer: "<p><b>Many ribosomes translate the same mRNA at once</b>, queued one after another along it. Each mRNA is also translated many times before it is degraded.</p>" },
+  { type: "recall", q: "What are epigenetic modifications? Give two examples.",
+    answer: "<p>Changes in gene expression controlled by something other than the DNA sequence: <b>DNA methylation</b> and <b>histone acetylation</b> (slides p.58, p.60).</p>" },
+  { type: "recall", q: "What is CRISPR-Cas and what is it used for?",
+    answer: "<p>Originally an <b>adaptive immune system of bacteria</b>. The Cas nuclease, guided by RNA, can be programmed to <b>cut any DNA sequence at a precise position</b>, which makes it a tool for precise <b>gene editing</b> (medicine, crops, cell factories). Germline editing in humans is considered unethical.</p>" },
+], { id: "week2" });
+</script>
+</body>
+</html>

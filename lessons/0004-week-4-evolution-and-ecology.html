@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 · Evolution and Ecology</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .nw table { font-family: var(--mono); font-size: .78rem; width: auto; }
+  .nw td, .nw th { padding: 3px 6px; text-align: center; border: 1px solid var(--rule); }
+  .nw td.path { background: var(--accent-soft); font-weight: 700; }
+  .nw pre { font-family: var(--mono); font-size: .95rem; background: var(--bg); padding: 8px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="crumbs"><a href="../reference/course-map.html">Course map</a><a href="0003-week-3-proteins.html">← Week 3</a><a href="../reference/formula-sheet.html#w4">Formula sheet</a><a href="../audio/week-4-evolution-and-ecology.md">Audio guide</a><a href="0005-week-5-microbiology.html">Next: Week 5 →</a></nav>
+
+<p class="kicker">27020 Bioengineering · Week 4 · Lesson 0004</p>
+<h1>An engineering view of evolution and ecology</h1>
+<p class="lede">Variation, inheritance and selection explain where biodiversity comes from. For the first time, we can also steer evolution ourselves. BIO4 is mostly qualitative, with one calculation skill: the effect of a DNA change on the protein.</p>
+
+<div class="win"><strong>Your win from this lesson</strong>Predict what any point mutation, insertion or deletion does to a protein, and give a crisp answer to each of the ~25 BIO4 "explain" questions, from LUCA to gene drives and de-extinction.</div>
+
+<h2>1 · The map</h2>
+<p>Columns: <b>history of life</b> · <b>where variation comes from</b> · <b>genes moving & evolution in the lab</b> · <b>ecology & engineering ecosystems</b>.</p>
+<div class="legend"><span class="l-core">central idea</span><span class="l-quant">calculate</span><span class="l-qual">explain</span></div>
+<div id="map"></div>
+
+<h2>2 · Play with it</h2>
+<div id="widgets"></div>
+
+<h2>3 · Retrieval check</h2>
+<div id="quiz"></div>
+
+<h2>4 · Go deeper</h2>
+<div class="callout"><b>Primary source:</b> <a href="../course_material/knowlede_from_course/week_4/BIO04.pdf#page=3" target="_blank">BIO04 slides</a>. The red-titled slides are the key ones, and the take-home messages are on p.87. Check yourself against the <a href="../course_material/knowlede_from_course/week_4/BIO4_exam_questions.pdf" target="_blank">BIO4 exam question list</a>; there is no exercise sheet in your folder for this week. Recommended paper from the slides: Bar-On et al., <i>The biomass distribution on Earth</i>, PNAS 2018.</div>
+<div class="ask"><b>Ask your teacher.</b> Ask Claude, for example: "quiz me on viral Baltimore groups", "argue for and against gain-of-function research", "why does a gene drive spread faster than 50%?".</div>
+<div class="next">
+  <a href="0003-week-3-proteins.html"><b>Previous</b>Week 3 · Proteins</a>
+  <a href="../audio/week-4-evolution-and-ecology.md"><b>Audio</b>Week 4 talk-it-through guide</a>
+  <a href="0005-week-5-microbiology.html"><b>Next lesson</b>Week 5 · Microbiology</a>
+</div>
+</main>
+
+<script src="../assets/concept-map.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/bio.js"></script>
+<script>
+const PDF = "../course_material/knowlede_from_course/week_4/BIO04.pdf";
+const EQ = ["BIO4 exam list", "../course_material/knowlede_from_course/week_4/BIO4_exam_questions.pdf"];
+const s = p => [`BIO4 slides p.${p}`, `${PDF}#page=${p}`];
+
+ConceptMap.render(document.getElementById("map"), {
+  id: "week4", height: 720,
+  nodes: [
+    { id: "core", label: "Evolution = variation + inheritance + selection", x: 50, y: 6, kind: "core",
+      body: `<p>The conditions for evolution (Darwin, without knowing the mechanism of inheritance):</p><ol><li><b>Natural variation</b>: differences in traits between individuals</li><li><b>Inheritance</b>: traits are passed on to offspring</li><li><b>Selection</b>: trait differences cause differences in performance (<b>fitness</b>), and <b>competition</b> for limited resources ("survival of the fittest")</li></ol><p>Example: the <b>peppered moth</b> turned dark when soot blackened the trees, with bird predation as the selective pressure.</p><p>Take-home: for the first time, evolution is losing its purely random nature, because we can shape evolutionary trajectories.</p>`,
+      src: [s(13), s(16), s(87)] },
+    // Column 1: history of life
+    { id: "biodiv", label: "How much biodiversity?", x: 13, y: 19, kind: "qual",
+      body: `<p>~<b>8.7 million eukaryotic species</b>, of which only ~1.2 million are known, plus probably millions of bacteria and archaea. <b>99% of all species that ever lived are extinct.</b></p>`,
+      src: [s(6)] },
+    { id: "tree", label: "Tree of life from ribosomal RNA", x: 13, y: 33, kind: "qual",
+      body: `<p>Comparing <b>ribosomal RNA</b>, present in all life with the same function, reveals evolutionary divergence. It gives the three domains: <b>Bacteria, Archaea, Eukarya</b>, all tracing back ~4 billion years to LUCA. (Week 5 covers why rRNA is the ideal "molecular clock".)</p>`,
+      src: [s(7), s(8)] },
+    { id: "align", label: "Sequence alignment → phylogenetic trees", x: 13, y: 47, kind: "qual",
+      body: `<p>Alignment is not uniquely defined. You need a <b>scoring system</b> for mismatches and gaps (indels). <b>Needleman–Wunsch</b> (1970): match +1, mismatch −1, gap −1, solved by filling a matrix (dynamic programming).</p><p>Similarity scores between sequences give evolutionary distances. Clustering by distance gives a <b>phylogenetic tree</b>. Different proteins change at different rates depending on how critical their function is (ancestral proteins can even be reconstructed).</p>`,
+      src: [s(9), s(10), s(11)] },
+    { id: "luca", label: "LUCA & evidence for common descent", x: 13, y: 61, kind: "qual",
+      body: `<p><b>LUCA</b> is the hypothetical ancestral organism or population of all life alive today, possibly <b>~4.2 billion years</b> old. Its metabolism can be reconstructed probabilistically.</p><p><b>Evidence that all life descends from it:</b> the shared genetic code, the shared central dogma machinery (ribosome, rRNA), shared biochemistry (e.g. ATP synthase is older than LUCA), and sequence alignments that fit into one consistent tree.</p>`,
+      src: [s(7), s(12)] },
+    { id: "conv", label: "Convergent evolution", x: 13, y: 75, kind: "qual",
+      body: `<p>Unrelated lineages <b>independently evolve similar solutions</b> to the same problem (e.g. similar body shapes, eyes, wings). It shows evolution is a <b>robust</b> process that keeps finding efficient answers to typical engineering problems.</p>`,
+      src: [s(17)] },
+    { id: "breed", label: "Breeding vs. genetic engineering", x: 13, y: 89, kind: "qual",
+      body: `<p><b>Selective breeding</b> (artificial selection) picks parents with desired traits from <i>existing</i> variation, over many generations (maize from teosinte took ~10 000 years).</p><p><b>Genetic engineering</b> makes <b>targeted, specific changes</b> to the DNA, possibly with genes from other species, in a single step. Recent EU news: edits that could also arise by traditional breeding will no longer be regulated as GMOs.</p>`,
+      src: [s(18), s(82), s(83)] },
+    // Column 2: variation
+    { id: "allele", label: "Alleles & the gene pool", x: 37, y: 19, kind: "qual",
+      body: `<p><b>Alleles</b> are variants of a gene. Diploid cells carry two, which can be the same or different, <b>dominant</b> or <b>recessive</b>. Two defective recessive alleles can cause genetic disease.</p><p>The <b>gene pool</b> is the sum of all genetic information (all alleles of all genes) present in a population.</p>`,
+      src: [s(14)] },
+    { id: "div", label: "How genetic diversity increases", x: 37, y: 33, kind: "qual",
+      body: `<ul><li><b>Mutation</b>: single-base or larger changes, e.g. replication errors</li><li><b>Recombination</b> in sexual reproduction: <b>crossing over</b> between homologous chromosomes during meiosis gives new allele combinations</li><li><b>Horizontal gene transfer</b>: DNA taken up from other organisms (viruses, transposons)</li></ul><p>Mutations are random and arise <i>before</i> selection (Luria–Delbrück experiment).</p>`,
+      src: [s(20), s(21), s(32)] },
+    { id: "mut", label: "Mutagens", x: 37, y: 47, kind: "qual",
+      body: `<p><b>Chemical</b>: reactive oxygen species (also made by normal metabolism), deaminating agents (C → T), PAHs, nitrosamines (smoked food, tobacco), alkylating agents (mustard gas), benzene.</p><p><b>Radiation</b>: ionising radiation (X-rays, γ, α) breaks DNA, and UV (&lt;280 nm) makes pyrimidine dimers. Gamma-ray mutagenesis has produced &gt;1700 crop varieties.</p><p><b>Biological</b>: transposons, viruses inserting into the genome, bacteria causing inflammation (<i>H. pylori</i>).</p>`,
+      src: [s(23), s(24), s(25), s(29)] },
+    { id: "point", label: "Point mutations → protein changes", x: 37, y: 61, kind: "quant",
+      body: `<p><b>Transition</b>: purine↔purine or pyrimidine↔pyrimidine. <b>Transversion</b>: purine↔pyrimidine.</p><p>Effect on the protein (use the codon table):</p><ul><li><b>Silent</b>: same amino acid (the code is redundant)</li><li><b>Missense</b>: a different amino acid, so check the property change, e.g. E→V in sickle cell (charged → hydrophobic)</li><li><b>Nonsense</b>: becomes a stop, so the protein is truncated</li><li><b>Loss of stop</b>: the protein is too long</li><li><b>Frameshift</b> (insertion or deletion not a multiple of 3): everything downstream is garbled</li></ul><p>Try them all in the mutation lab below.</p>`,
+      src: [s(22), EQ] },
+    { id: "reg", label: "Mutations can change gene regulation", x: 37, y: 75, kind: "qual",
+      body: `<p>In folded enzymes, point mutations are mostly neutral or harmful. But in <b>promoters, regulatory sequences or transcription factors</b>, they change <b>when and how much</b> a gene is expressed, which is a powerful lever for phenotypic variation. For example, finch beak shape is controlled by BMP4 expression levels. Gradients of transcription factors pattern development (French flag model).</p>`,
+      src: [s(15), s(26), s(27)] },
+    { id: "dup", label: "Gene duplication", x: 37, y: 89, kind: "qual",
+      body: `<p>Larger changes include deletion, <b>duplication</b>, inversion and translocation. Duplication is useful because <b>one copy keeps the original function while the spare copy is free to mutate</b> and may gain a new function. Example: the globin family (myoglobin, α-, β-globins…) arose by duplications. Many copies decay into <b>pseudogenes</b> (~19 000 vs ~21 000 genes in humans).</p>`,
+      src: [s(31)] },
+    // Column 3: genes moving, viruses, lab evolution
+    { id: "hgt", label: "Horizontal gene transfer", x: 63, y: 19, kind: "qual",
+      body: `<p>Genetic material acquired <b>other than by reproduction</b>, possibly from a distant species: through viruses, transposons, or uptake of DNA. Humans may express up to ~145 genes from bacteria, single-celled organisms and viruses. In bacteria it is a main route for spreading antibiotic resistance (week 5).</p>`,
+      src: [s(32), s(33)] },
+    { id: "gwas", label: "Genome-wide association studies", x: 63, y: 33, kind: "qual",
+      body: `<p>GWAS compare <b>SNPs</b> (single-nucleotide polymorphisms) across the genomes of <b>affected vs. unaffected</b> people, to find variants statistically associated with a complex trait or disease (peaks above the significance threshold).</p><p><b>Missing heritability:</b> 180 genes found for height explain only ~10% of its variance. Crohn's ~10%, type-2 diabetes ~5%.</p>`,
+      src: [s(34), s(35)] },
+    { id: "vir", label: "Viruses extend the central dogma", x: 63, y: 47, kind: "qual",
+      body: `<p>Viruses use every type of genome (Baltimore groups I–VII). They add new information paths: <b>RNA → RNA</b> (RNA-dependent RNA polymerase, e.g. SARS-CoV-2, influenza) and <b>RNA → DNA</b> (<b>reverse transcriptase</b>, e.g. HIV, hepatitis B).</p><p>They have few genes because they <b>outsource their metabolism</b> to the host. They are usually species-specific, but zoonotic jumps happen.</p>`,
+      src: [s(39), s(40), s(41), s(42)] },
+    { id: "cyc", label: "Lytic vs. lysogenic; retroviruses", x: 63, y: 61, kind: "qual",
+      body: `<p><b>Lytic</b>: the virus hijacks the cell, makes many new viruses, and <b>lyses</b> (bursts) it.</p><p><b>Lysogenic</b>: the viral genome <b>integrates into the host genome</b> and is replicated along with it. When conditions turn bad for the host, it switches to lytic.</p><p><b>Retrovirus</b> (HIV): an RNA genome that is <b>reverse-transcribed into DNA</b> (a provirus) and inserted into the host genome.</p>`,
+      src: [s(46), s(47)] },
+    { id: "phage", label: "Phage therapy & gain-of-function", x: 63, y: 75, kind: "qual",
+      body: `<p><b>Phage therapy</b>: bacteriophages kill specific bacteria. They can work where antibiotics fail, e.g. in biofilms. A viable but underdeveloped alternative to antibiotics.</p><p><b>Gain-of-function research</b> makes pathogens more transmissible or deadly to understand how pandemics arise (2011 ferret-transmissible bird flu). Benefit: preparedness. Risk: escape and misuse. Halted in 2014, resumed in 2019.</p>`,
+      src: [s(44), s(50)] },
+    { id: "ale", label: "Evolution in the lab: Lenski, ALE, GAs", x: 63, y: 89, kind: "qual",
+      body: `<p><b>Lenski</b>: 12 E. coli populations with 1% transferred daily. Fitness rose, and around generation 31 500 some evolved to use <b>citrate</b>.</p><p><b>Adaptive Laboratory Evolution (ALE)</b>: grow microbes for many generations under a chosen pressure (serial dilution or chemostat), then sequence them to find the adaptive mutations. Used to <b>improve production strains and tolerance</b>, and to understand adaptation.</p><p><b>Genetic algorithms</b> are evolution-inspired optimisers (population, crossover, fitness-based selection). They are good on rugged fitness landscapes but slow.</p>`,
+      src: [s(54), s(58), s(61), s(62)] },
+    // Column 4: ecology
+    { id: "bio", label: "Humans & the biomass on Earth", x: 87, y: 19, kind: "qual",
+      body: `<p><b>Plants dominate</b> Earth's biomass (~450 Gt C of ~550). Humans plus domesticated mammals <b>far outweigh all wild mammals</b>: 200 000 wolves vs. 900 million dogs, 1.2 billion cows, 25 billion chickens.</p><p>Biodiversity decline dates back to the emergence of modern humans. Today's extinction rate is far above the background rate (~2 species per million species per year).</p>`,
+      src: [s(66), s(67), s(68)] },
+    { id: "ext", label: "6th mass extinction & the value of biodiversity", x: 87, y: 33, kind: "qual",
+      body: `<p>We are in the <b>sixth mass extinction</b>. Why care? <b>Ecosystem services</b> (clean air, water, soil, food, materials). <b>Diverse communities are more productive and resilient</b>. Undiscovered resources (taxol from yew bark). Given the uncertainty and possibly catastrophic outcomes, slow habitat destruction. Protecting <b>biodiversity hotspots</b> is cost-effective.</p>`,
+      src: [s(69), s(70), s(71), s(72)] },
+    { id: "leak", label: "Biodiversity leakage", x: 87, y: 47, kind: "qual",
+      body: `<p>Restoring farmland to nature <b>locally</b> reduces food production there. The demand is then met by producing more <b>elsewhere</b>, often in higher-biodiversity countries. So local biodiversity gains can be <b>outweighed by losses elsewhere</b>. Example from the slide: restoring land in the UK vs. Brazil.</p>`,
+      src: [s(73)] },
+    { id: "deext", label: "De-extinction", x: 87, y: 61, kind: "qual",
+      body: `<p><b>Ecological justification:</b> restore lost ecological roles (e.g. mammoth in tundra ecosystems; the thylacine as an apex predator reversing <b>trophic downgrading</b>).</p><p><b>Why DNA alone isn't enough:</b> you also need a <b>functioning cell and egg</b>, a <b>surrogate mother</b> (the dunnart for the thylacine, or an artificial womb), and the <b>microbiome and learned behaviour</b> can't be recreated from DNA. Strategy: edit the genome of the <b>closest living relative</b> (elephant, Nicobar pigeon for the dodo).</p><p>Open questions: do the habitats still exist, and will there be conflicts with humans?</p>`,
+      src: [s(76), s(77)] },
+    { id: "drive", label: "Gene drives", x: 87, y: 75, kind: "qual",
+      body: `<p>Genetic elements that <b>spread through a population with higher than the Mendelian 50% inheritance</b>, so they can sweep a population even when they carry a cost.</p><p>Uses: eradicating disease vectors (e.g. <b>malaria mosquitoes</b>: 241 million cases and 627 000 deaths in 2020), invasive species, pest resistances. The risk: irreversible ecosystem effects.</p>`,
+      src: [s(78), s(79)] },
+    { id: "agri", label: "Agriculture: nitrogen & methane", x: 87, y: 89, kind: "qual",
+      body: `<p><b>Nitrogen</b>: fertiliser use rose ~800% from 1960 to 2000, probably the largest impact on the N cycle in 2.5 billion years. Problems: <b>eutrophication</b> (algal blooms) and <b>N₂O</b>, a greenhouse gas.</p><p><b>Methane</b>: the 2nd most important greenhouse gas (~23% of the warming from CO₂ + CH₄ + N₂O), but its lifetime is only ~9 years (vs. centuries for CO₂). That makes it a <b>good target for fast mitigation</b>. Crops will need (genetic) engineering for drought, floods and salinity.</p>`,
+      src: [s(80), s(81), s(82)] },
+  ],
+  edges: [
+    ["core", "tree"], ["core", "allele"], ["core", "div"], ["core", "ale"], ["core", "bio"],
+    ["biodiv", "tree"], ["tree", "align"], ["align", "luca"], ["luca", "conv"], ["conv", "breed"],
+    ["allele", "div"], ["div", "mut"], ["mut", "point"], ["point", "reg"], ["reg", "dup"],
+    ["div", "hgt", "HGT"], ["hgt", "vir"], ["vir", "cyc"], ["cyc", "phage"], ["allele", "gwas"],
+    ["breed", "ale"], ["bio", "ext"], ["ext", "leak"], ["ext", "deext"], ["deext", "drive"], ["drive", "agri"],
+    ["allele", "drive", "beats 50%"]
+  ]
+});
+
+const W = document.getElementById("widgets");
+Bio.mutationLab(W, {
+  title: "Mutation lab: the start of β-globin (codons illustrative)",
+  original: "ATGGTGCACCTGACTCCTGAGGAGAAGTAA",
+  presets: [
+    { label: "Silent (GAG→GAA)", seq: "ATGGTGCACCTGACTCCTGAAGAGAAGTAA" },
+    { label: "Missense, sickle-like (GAG→GTG)", seq: "ATGGTGCACCTGACTCCTGTGGAGAAGTAA" },
+    { label: "Nonsense (AAG→TAG)", seq: "ATGGTGCACCTGACTCCTGAGGAGTAGTAA" },
+    { label: "Frameshift (delete 1 G)", seq: "ATGGTGCACCTGACTCCTGAGAGAAGTAA" },
+    { label: "In-frame deletion (−GAG)", seq: "ATGGTGCACCTGACTCCTGAGAAGTAA" },
+  ]
+});
+
+// Gene drive vs. Mendelian inheritance (simple deterministic model, random mating, no fitness cost)
+Widget.formula(W, {
+  title: "Gene drive vs. Mendelian inheritance",
+  formula: "allele frequency next generation: p' = p² + p(1−p)(1+e) &nbsp; (e = homing efficiency; e = 0 is Mendel)",
+  inputs: [
+    { id: "p0", label: "starting allele frequency", min: 0.001, max: 0.5, value: 0.01, log: true },
+    { id: "e", label: "drive efficiency e", min: 0, max: 1, value: 0.9 },
+  ],
+  compute: v => {
+    let p = v.p0, g = 0, g50 = null, g99 = null;
+    while (g < 1000 && (g50 === null || g99 === null)) { p = p * p + p * (1 - p) * (1 + v.e); g++; if (g50 === null && p >= 0.5) g50 = g; if (g99 === null && p >= 0.99) g99 = g; }
+    return [{ label: "heterozygote passes it on", value: (50 * (1 + v.e)).toFixed(0) + " %" },
+            { label: "generations to 50 %", value: g50 ?? "never (stays put)" }, { label: "generations to 99 %", value: g99 ?? "never (stays put)" }];
+  },
+  note: "With e = 0 a neutral allele just stays at its starting frequency. With e = 0.9, a release at 1% takes over in roughly ten generations. A simplified model to build intuition (slides p.78–79)."
+});
+
+// Needleman–Wunsch aligner (week-4 specific)
+(function () {
+  const box = document.createElement("div"); box.className = "bio nw";
+  box.innerHTML = `<h3>Needleman–Wunsch alignment (match +1, mismatch −1, gap −1)</h3>
+    <div class="lbl">Sequence 1</div><input type="text" id="nw1" value="GCATGCG">
+    <div class="lbl">Sequence 2</div><input type="text" id="nw2" value="GATTACA">
+    <p class="small">The slide example (p.9). Predict the final score before you look. Each cell = max(diagonal + match/mismatch, up − 1, left − 1).</p>
+    <div id="nwout"></div>`;
+  W.appendChild(box); Bio.injectCss();
+  function run() {
+    const a = document.getElementById("nw1").value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 14);
+    const b = document.getElementById("nw2").value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 14);
+    const n = a.length, m = b.length, F = [];
+    for (let i = 0; i <= m; i++) { F.push([]); for (let j = 0; j <= n; j++) F[i].push(i === 0 ? -j : j === 0 ? -i : 0); }
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+      F[i][j] = Math.max(F[i-1][j-1] + (b[i-1] === a[j-1] ? 1 : -1), F[i-1][j] - 1, F[i][j-1] - 1);
+    let i = m, j = n, A = "", B = "", path = new Set([`${m},${n}`]);
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && F[i][j] === F[i-1][j-1] + (b[i-1] === a[j-1] ? 1 : -1)) { A = a[j-1] + A; B = b[i-1] + B; i--; j--; }
+      else if (j > 0 && F[i][j] === F[i][j-1] - 1) { A = a[j-1] + A; B = "-" + B; j--; }
+      else { A = "-" + A; B = b[i-1] + B; i--; }
+      path.add(`${i},${j}`);
+    }
+    const mid = [...A].map((c, k) => c === B[k] ? "|" : (c === "-" || B[k] === "-") ? " " : "·").join("");
+    let t = `<div class="table-wrap"><table><tr><th></th><th>–</th>${[...a].map(c => `<th>${c}</th>`).join("")}</tr>`;
+    for (let r = 0; r <= m; r++) t += `<tr><th>${r ? b[r-1] : "–"}</th>${F[r].map((v, c) => `<td class="${path.has(`${r},${c}`) ? "path" : ""}">${v}</td>`).join("")}</tr>`;
+    document.getElementById("nwout").innerHTML = t + `</table></div><pre>${A}\n${mid}\n${B}</pre><div class="verdict">Score = <b>${F[m][n]}</b></div>`;
+  }
+  document.getElementById("nw1").oninput = run; document.getElementById("nw2").oninput = run; run();
+})();
+
+Quiz.render(document.getElementById("quiz"), [
+  { type: "recall", q: "Codon GAG (Glu) becomes GTG. Which amino acid now, what kind of mutation is it, and why might it matter?",
+    answer: "<p>GTG = <b>Val</b>. A <b>missense</b> mutation (a transversion, A→T) that swaps a <b>charged, hydrophilic</b> residue for a <b>hydrophobic</b> one. This is the sickle-cell change (E6V), which makes hemoglobin aggregate.</p>" },
+  { type: "mc", q: "Which statement about phage life cycles is correct?",
+    options: ["Lytic: viral genome integrates and replicates with the host", "Lysogenic: viral genome integrates and replicates with the host", "Lysogenic: the virus immediately lyses the host releasing many", "Both cycles require reverse transcription of an RNA genome"],
+    answer: 1, why: "In the lysogenic cycle the genome integrates and is copied with the host. Under bad conditions it switches to the lytic cycle, which makes many viruses and bursts the cell (slide p.46)." },
+  { type: "num", q: "Needleman–Wunsch score (match +1, mismatch −1, gap −1) for the best alignment of ACGT with AGT?", answer: 2, tol: 0.01,
+    why: "A C G T / A − G T: +1 −1 +1 +1 = 2. Check it in the aligner above." },
+  { type: "mc", q: "What is a gene drive?",
+    options: ["Genetic element that only spreads through horizontal gene transfer", "Engine that drives faster DNA replication in mosquito cells", "Genetic element spreading in a population faster than Mendelian", "Breeding programme selecting the fittest animals over many generations"],
+    answer: 2, why: "It is inherited with more than 50% probability, so it can sweep through a population, e.g. to suppress malaria mosquitoes (slides p.78–79)." },
+  { type: "mc", q: "Which problems does excess industrial nitrogen fertiliser cause?",
+    options: ["Depletion of atmospheric nitrogen leading to lower oxygen levels", "Acid rain from ammonia destroying all soil microbial life", "Toxic nitrogen accumulation in crops making them completely inedible", "Eutrophication of waters and production of greenhouse gas N₂O"],
+    answer: 3, why: "Excess N runs off into waters (algal blooms, oxygen depletion) and is partly converted to N₂O, a greenhouse gas (slide p.80)." },
+  { type: "recall", q: "What is the evidence that all life descends from one common ancestor (LUCA)?",
+    answer: "<p>The <b>same genetic code</b> and central-dogma machinery in all organisms, <b>shared core biochemistry</b> (ribosome, rRNA, ATP synthase), and <b>sequence comparisons</b> (e.g. of rRNA) that fit into one consistent tree of life converging ~4 billion years ago.</p>" },
+  { type: "recall", q: "Why can't you recreate an extinct animal from its DNA alone? How do people try to get around it?",
+    answer: "<p>DNA needs a <b>living cell/egg</b> to be expressed, an embryo needs a <b>womb</b>, and the <b>microbiome and learned behaviour</b> aren't in the DNA (and ancient DNA is degraded). Strategies: <b>edit the closest living relative's genome</b>, use it as a surrogate (dunnart, elephant, Nicobar pigeon), or develop artificial wombs (slides p.76–77).</p>" },
+  { type: "recall", q: "Why is gene duplication useful for evolution?",
+    answer: "<p>One copy keeps the essential function, while the <b>redundant copy can accumulate mutations freely</b> and may evolve a new function (e.g. the globin family). Otherwise it decays into a pseudogene (slide p.31).</p>" },
+  { type: "recall", q: "What is biodiversity leakage?",
+    answer: "<p>Protecting or restoring nature in one place reduces production there, so production shifts <b>elsewhere</b>, often to more biodiverse regions. The net global biodiversity gain is smaller, or even negative (slide p.73).</p>" },
+  { type: "recall", q: "Why is methane from agriculture a problem, and why is it an attractive target?",
+    answer: "<p>CH₄ is the second most important greenhouse gas (~23% of the warming from CO₂/CH₄/N₂O). Its atmospheric lifetime is only <b>~9 years</b> vs. centuries for CO₂, so <b>cutting emissions pays off quickly</b> (slide p.81).</p>" },
+  { type: "recall", q: "Genetic engineering vs. breeding: what is the difference?",
+    answer: "<p><b>Breeding</b> selects among existing natural variation over many generations. <b>Genetic engineering</b> makes targeted changes directly in the DNA, possibly with genes from other species, in one step.</p>" },
+  { type: "recall", q: "What is adaptive laboratory evolution, and what is it useful for?",
+    answer: "<p>Growing microbes for many generations under a defined selective pressure (serial transfer or chemostat), then sequencing them to find adaptive mutations. Used to <b>evolve better production strains / tolerance</b> and to study how evolution works (Lenski, slides p.54–58).</p>" },
+], { id: "week4" });
+</script>
+</body>
+</html>

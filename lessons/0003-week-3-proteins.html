@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 · Proteins</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+<nav class="crumbs"><a href="../reference/course-map.html">Course map</a><a href="0002-week-2-dna-and-information.html">← Week 2</a><a href="../reference/formula-sheet.html#w3">Formula sheet</a><a href="../audio/week-3-proteins.md">Audio guide</a><a href="0004-week-4-evolution-and-ecology.html">Next: Week 4 →</a></nav>
+
+<p class="kicker">27020 Bioengineering · Week 3 · Lesson 0003</p>
+<h1>Proteins: folding, function and engineering</h1>
+<p class="lede">Proteins are where "digital" DNA becomes "analog" function. They fold, catalyse, bind, open and close, and assemble into materials. BIO3 has the most calculation types of any week, so this lesson has the most widgets.</p>
+
+<div class="win"><strong>Your win from this lesson</strong>Go from a peptide sequence to its HP pattern, mass, charge and m/z. Estimate rate ratios from energy barriers and stretching forces from persistence lengths. Explain how we design better enzymes and antibodies.</div>
+
+<h2>1 · The map</h2>
+<p>Four columns: <b>folding physics</b> · <b>behaviour & disease</b> · <b>enzymes & engineering</b> · <b>antibodies, production, analysis</b>. Explore it first, then go through it again in recall mode.</p>
+<div class="legend"><span class="l-core">central idea</span><span class="l-quant">calculate</span><span class="l-qual">explain</span></div>
+<div id="map"></div>
+
+<h2>2 · Play with the numbers</h2>
+<div id="widgets"></div>
+
+<h2>3 · Retrieval check</h2>
+<div id="quiz"></div>
+
+<h2>4 · Go deeper</h2>
+<div class="callout"><b>Primary source:</b> <a href="../course_material/knowlede_from_course/week_3/BIO03.pptx" target="_blank">BIO03 lecture slides (PowerPoint)</a>. The lecturer says the <b>red-titled slides</b> are the key ones. Then redo <a href="../course_material/knowlede_from_course/week_3/Exercises_BIO3_Autumn2026.pdf" target="_blank">the exercises</a>. The <a href="../course_material/knowlede_from_course/week_3/BIO3_exam_questions.pdf" target="_blank">exam question list</a> says you may get a peptide as a <i>chemical structure</i> without labels, so practise recognising side chains (acidic, basic, aromatic, aliphatic).</div>
+<div class="ask"><b>Ask your teacher.</b> Ask Claude, for example: "show me the 20 side chains grouped by class", "why is the stretching force entropic?", "draw the enzyme energy diagram and point at the rate-limiting step".</div>
+<div class="next">
+  <a href="0002-week-2-dna-and-information.html"><b>Previous</b>Week 2 · DNA & information</a>
+  <a href="../audio/week-3-proteins.md"><b>Audio</b>Week 3 talk-it-through guide</a>
+  <a href="0004-week-4-evolution-and-ecology.html"><b>Next lesson</b>Week 4 · Evolution & ecology</a>
+</div>
+</main>
+
+<script src="../assets/concept-map.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/bio.js"></script>
+<script>
+const PPT = "../course_material/knowlede_from_course/week_3/BIO03.pptx";
+const EX = "../course_material/knowlede_from_course/week_3/Exercises_BIO3_Autumn2026.pdf";
+const EQ = "../course_material/knowlede_from_course/week_3/BIO3_exam_questions.pdf";
+const s = n => [`BIO03 slide ${n}`, PPT];
+const ex = q => [`Exercise ${q}`, EX];
+const eq = ["BIO3 exam list", EQ];
+
+ConceptMap.render(document.getElementById("map"), {
+  id: "week3", height: 720,
+  nodes: [
+    { id: "core", label: "Proteins: the most versatile nanomachines", x: 50, y: 6, kind: "core",
+      body: `<p>Proteins act as machines, catalysts, binding partners, selective channels and materials. We understand more and more of how they work, and we can increasingly <b>improve existing proteins and design new ones</b>. Function depends on <b>conditions</b> (concentration, pH), unlike DNA's information. That is part of how the digital genome becomes analog life.</p>`,
+      src: [s(66), s(67)] },
+    // Column 1: folding physics
+    { id: "levels", label: "Structure: 1° → 4°", x: 13, y: 19, kind: "qual",
+      body: `<p><b>Primary</b>: the amino-acid sequence. <b>Secondary</b>: local backbone patterns held by hydrogen bonds (α-helix, β-sheet). <b>Tertiary</b>: the 3D fold of one chain. <b>Quaternary</b>: several chains assembled (hemoglobin has four subunits).</p><p>Anfinsen: the native structure is determined by the sequence alone.</p>`,
+      src: [eq, s(7)] },
+    { id: "aa", label: "Amino acid classes & the HP model", x: 13, y: 33, kind: "quant",
+      body: `<p>Side-chain classes: <b>acidic</b> (D, E: −), <b>basic</b> (K, R, H: +), <b>aromatic</b> (F, W, Y), <b>aliphatic</b> (A, V, L, I, M…), polar (S, T, N, Q, C).</p><p><b>HP model</b> (Ken Dill, 1989): reduce every residue to <b>H</b>ydrophobic or <b>P</b>olar. Charged and H-bonding residues are P. Aliphatic and aromatic residues are H. YWEDKFRL → <b>HHPPPHPH</b>.</p><p>Even this toy model is hard: searching sequence and conformation space is NP-complete. Only ~2% of 30-bead HP sequences have a unique ground state.</p>`,
+      src: [s(10), ex("6a")] },
+    { id: "fold", label: "Why proteins fold & the folding problem", x: 13, y: 47, kind: "qual",
+      body: `<p><b>Levinthal paradox:</b> 100 aa × 3 states each, sampled at 1 per ns, would take more than 10³⁰ years. So folding is <b>not a random search</b>. The free-energy landscape is a <b>funnel</b> that guides the chain to its native state.</p><p><b>Competing contributions:</b> the <b>hydrophobic effect</b> (the main driving force; mostly entropic, because water around nonpolar groups is less mobile), <b>hydrogen bonds</b> (~20–25 kJ/mol each, but about the same number in the folded and unfolded states), and <b>chain entropy</b> lost on folding (opposes it). There are also salt bridges, van der Waals and aromatic interactions.</p><p>These large terms nearly cancel, so proteins are only <b>marginally stable</b>.</p>`,
+      src: [s(7), s(8)] },
+    { id: "ent", label: "Folding entropy ≈ N·k_B·ln 3", x: 13, y: 61, kind: "quant",
+      body: `<p>Folding removes conformational freedom. With ν conformations per residue and N residues:</p><p><code>ΔS = k_B ln(ν^N) = N k_B ln ν</code></p><p>For 100 aa, ν = 3: TΔS ≈ 110 k_BT ≈ 100 × 2.5 kJ/mol ≈ <b>250 kJ/mol</b>. The entropy cost grows <b>linearly with protein size</b>.</p>`,
+      src: [s(8), eq] },
+    { id: "elast", label: "Entropic elasticity", x: 13, y: 75, kind: "quant",
+      body: `<p>Stretching a disordered chain reduces its number of conformations. The restoring force is <b>purely entropic</b>:</p><p><code>f = 3 k_BT R / (N l²)</code>, with Kuhn length <code>l = 2 × persistence length</code> and <code>N = L / l</code>.</p><p>Since N l² = L·l, at equal R and L the force scales as <b>1/l</b>. ssDNA (l_p 2.2 nm) needs <b>50/2.2 ≈ 23×</b> more force than dsDNA (l_p 50 nm). Because f ∝ T, <b>heating increases the force</b>, the opposite of a metal spring.</p>`,
+      src: [s(9), ex(2)] },
+    { id: "idp", label: "Intrinsically disordered proteins", x: 13, y: 89, kind: "qual",
+      body: `<p>Up to <b>50% of eukaryotic proteins</b> contain regions without a defined structure. Folded proteins tend to do catalysis and transport. <b>IDPs do signalling and regulation</b>: they bind many different partners and often <b>fold upon binding</b>. Unbound, they behave like random-coil polymers in a good solvent.</p>`,
+      src: [s(11)] },
+    // Column 2: behaviour & disease
+    { id: "mis", label: "Misfolding & aggregation diseases", x: 37, y: 19, kind: "qual",
+      body: `<p>Loss of solubility causes disease through <b>loss of function</b> and/or <b>gain of toxic function</b> ("life on the edge" hypothesis). Many such diseases are neurodegenerative, e.g. Alzheimer's and Parkinson's (amyloid fibrils).</p><p><b>Sickle cell disease</b>, the first molecular disease: a single point mutation <b>E6V</b> (hydrophilic → hydrophobic) makes hemoglobin aggregate into long fibrils that deform red blood cells. Treatments: small molecules, hydroxyurea (to induce fetal hemoglobin), gene therapy.</p>`,
+      src: [s(12), s(13), s(16)] },
+    { id: "llps", label: "Liquid–liquid phase separation", x: 37, y: 33, kind: "qual",
+      body: `<p>Proteins (often with RNA) can spontaneously separate into <b>dense liquid droplets</b> in a dilute background. This is driven by weak interactions and opposed by the entropy of mixing. It forms <b>membrane-less organelles</b>. The high concentration inside droplets can also favour irreversible aggregation (amyloid).</p>`,
+      src: [s(17), s(18)] },
+    { id: "allo", label: "Allostery & cooperativity", x: 37, y: 47, kind: "qual",
+      body: `<p><b>Allostery</b> is the regulation of a protein by an effector binding <b>at a site other than the active site</b>. It is usually mediated by a structural change between states with different affinities. Monod called it "the second secret of life".</p><p><b>Cooperativity</b> is a special case. Hemoglobin binds O₂ cooperatively, myoglobin does not. <b>Bohr effect</b>: at lower pH hemoglobin's O₂ affinity drops, so working muscle (acidic metabolites) gets more oxygen.</p><p>Designed allostery: glucose-sensitive insulin (Novo Nordisk, 2024).</p>`,
+      src: [s(19), s(20), s(25)] },
+    { id: "chan", label: "Voltage-gated ion channels", x: 37, y: 61, kind: "qual",
+      body: `<p>These are biological <b>transistors</b>, like a MOSFET. Gates open in response to membrane voltage, and the channels are highly <b>specific for one cation</b> (Na⁺ or K⁺). Together with ligand-gated channels and the normal ion distribution (K⁺ inside, Na⁺ outside), they generate the <b>action potential</b>. Keeping neurons excitable accounts for a large share of human energy use.</p>`,
+      src: [s(22), s(23)] },
+    { id: "self", label: "Self-assembly & protein materials", x: 37, y: 75, kind: "qual",
+      body: `<p><b>Self-assembly</b> means molecules adopt a defined arrangement without outside guidance, using many weak, reversible, non-covalent interactions that let the system find its most stable state. Folding is intramolecular self-assembly. Examples: <b>virus capsids, protein filaments (tubulin), lipid bilayers, the ribosome</b>.</p><p>Materials: amyloid fibrils (very ordered), wastewater treatment (binding heavy metals), pea-protein films replacing plastic, <b>spider silk</b> (must be made recombinantly, because spiders can't be farmed).</p>`,
+      src: [s(60), s(61), s(62), s(63), s(64)] },
+    { id: "food", label: "Sustainable food proteins", x: 37, y: 89, kind: "qual",
+      body: `<p>Animal protein demand drives deforestation and methane emissions. Alternatives besides eating plants: <b>cultured meat cells</b>, <b>recombinant animal proteins from microbes</b>, <b>fungal mycoproteins</b>, <b>insect protein</b>, and engineered plant proteins (DTU's rapeseed project SEEDFOOD).</p>`,
+      src: [s(56)] },
+    // Column 3: enzymes & engineering
+    { id: "enz", label: "Enzymes: nature's catalysts", x: 63, y: 19, kind: "qual",
+      body: `<p>Almost all reactions in a cell are enzyme-catalysed. Advantages over non-biological catalysts: <b>specificity, selectivity and tight kinetic control (regulation)</b>, at mild conditions. The cost: proteins are expensive to make and fragile.</p><p>They work by binding the substrate and weakening specific bonds, often with metal ions in the active site. Carbonic anhydrase does up to 600 000 reactions/s. Applications: CO₂ capture, cellulases, PETases (plastic degradation), detergents.</p>`,
+      src: [s(27), s(29), s(31), s(32), s(33)] },
+    { id: "land", label: "Energy landscapes: k ∝ e^(−ΔG‡/RT)", x: 63, y: 33, kind: "quant",
+      body: `<p>A catalyst <b>lowers the barrier ΔG‡</b> without changing the overall ΔG. Rates depend exponentially on barrier height: <b>every 2.5 kJ/mol (= RT) costs a factor e ≈ 2.7</b>.</p><p>Ratio of two rate constants: <code>k₁/k₂ = exp(−(ΔG‡₁ − ΔG‡₂)/RT)</code>. Exercise: forward barrier 10, reverse 25 kJ/mol → e⁶ ≈ <b>400</b>.</p><p>The <b>rate-limiting step</b> is the biggest climb from a valley to the next peak.</p>`,
+      src: [s(28), ex(1)] },
+    { id: "nitro", label: "Nitrogenase vs. Haber–Bosch", x: 63, y: 47, kind: "quant",
+      body: `<p>N₂ is very inert. <b>Haber–Bosch</b> (N₂ + 3H₂ → 2NH₃, Fe catalyst) is exergonic but needs high T and P to be fast. High T shifts the equilibrium against NH₃. It uses ~1% of world energy, ≈30 GJ/t → <b>≈510 kJ/mol NH₃</b>.</p><p><b>Nitrogenase</b>: 16 ATP per 2 NH₃ = 8 ATP/NH₃ × 12 k_BT × 2.5 kJ/mol ≈ <b>240 kJ/mol</b>, so about <b>2× more efficient</b>. Both catalysts produce ≈30 000 µmol/(g·h), so 1 t/h needs ≈2 t of catalyst.</p>`,
+      src: [s(30), ex(3)] },
+    { id: "design", label: "Rational design vs. directed evolution", x: 63, y: 61, kind: "qual",
+      body: `<p><b>Rational design</b>: informed changes based on the mechanism and the structure, increasingly with computers (fully computational design is the new frontier, but it still needs experimental verification).</p><p><b>Directed evolution</b> (Frances Arnold, Nobel 2018): make random variants, select the best, repeat. It improves thermal stability, binding affinity and activity. Most mutations are neutral or harmful, and destabilisation must be counteracted.</p><p>Exercise logic: a faster lipase → directed evolution; an antibody binding at pH 4 → phage display with selection at pH 4.</p>`,
+      src: [s(35), s(36), s(37), ex(5)] },
+    { id: "lib", label: "Library sizes", x: 63, y: 75, kind: "quant",
+      body: `<p>For a region of n positions, where each can change to 19 other amino acids:</p><ul><li>single mutants: <code>19 · n</code> (n = 25 → 475)</li><li>double mutants: <code>C(n,2) · 19² = n(n−1)/2 · 361</code> (n = 25 → 108 300)</li></ul><p>Full randomisation of n positions: 20ⁿ, which explodes immediately.</p>`,
+      src: [ex("5c")] },
+    { id: "disp", label: "Phage display: linking genotype & phenotype", x: 63, y: 89, kind: "qual",
+      body: `<p>Exploring sequence space is hard because the <b>information (DNA)</b> and the <b>function (protein)</b> are separate, and proteins are hard to sequence. Display technologies <b>physically link them</b>. A phage carries the antibody gene inside and displays the antibody on its surface.</p><p>Cycle: <b>binding → washing → elution → amplification in bacteria</b> (repeat), then <b>sequence the DNA</b>. Mostly used to <b>select antibodies and binders</b>. Nobel 2018: Smith & Winter.</p>`,
+      src: [s(45), s(46)] },
+    // Column 4: antibodies, production, analysis
+    { id: "ab", label: "Antibodies", x: 87, y: 19, kind: "qual",
+      body: `<p>Large <b>glycoproteins</b> that bind molecular signatures on pathogens with high specificity and affinity. They neutralise pathogens or mark them for destruction.</p><p><b>Diversity</b> comes from V(D)J recombination (&gt;10⁷ combinations), joining errors, and <b>somatic hypermutation + affinity maturation</b>.</p><p>Uses: Western blot, tissue staining, diagnostics, therapeutics (e.g. anti-amyloid antibodies for Alzheimer's, lecanemab).</p>`,
+      src: [s(38), s(39), s(40), s(41)] },
+    { id: "nano", label: "Nanobodies", x: 87, y: 33, kind: "qual",
+      body: `<p>Single-domain, heavy-chain-only antibodies from <b>camelids</b>, discovered during a student lab practical. Advantages: <b>small</b> (better tissue penetration, kidney clearance, can reach into active sites), <b>stable against proteases and low pH</b> (possibly oral delivery), easy to produce recombinantly. Uses: imaging, targeting pathogens, nanobody-based antivenom.</p>`,
+      src: [s(43), s(44), s(47)] },
+    { id: "venom", label: "Antivenom stoichiometry", x: 87, y: 47, kind: "quant",
+      body: `<p>Chain: <b>mass of toxin</b> → ÷ average molar mass → <b>mol toxin</b> → × antibodies per toxin → <b>mol antibody</b> → × 150 000 g/mol → <b>grams</b> → vials.</p><p>Puff adder: 50% of 290 mg = 145 mg, average toxin ≈ 33 kDa (weighted, dividing by 93.24%) → 4.4 µmol → ×4 → 17 µmol IgG → 2.6 g → <b>3 vials</b>. LD₅₀ 0.389 mg/kg: one bite ≈ 9 people of 80 kg, or ≈ 30 000 mice.</p>`,
+      src: [ex(4)] },
+    { id: "prod", label: "Making proteins & expanding the code", x: 87, y: 61, kind: "quant",
+      body: `<p><b>Ribosomal / recombinant</b>: arbitrarily complex proteins, high purity (error ~1:10 000), but few non-natural amino acids. <b>Chemical (solid-phase) synthesis</b>: peptides and small proteins, easy non-natural amino acids, but limited by yield: <code>yield = 0.99ⁿ</code> > 50% only up to <b>n ≈ 68</b>. Up to 2ⁿ species could be in the mixture.</p><p><b>Genetic code expansion</b>: reassign a rare codon (amber stop, ~300× in E. coli) with an orthogonal tRNA plus synthetase to add non-natural amino acids.</p>`,
+      src: [s(51), s(52), ex("6b")] },
+    { id: "ms", label: "Mass spectrometry & proteomics", x: 87, y: 75, kind: "quant",
+      body: `<p>MS measures <b>mass-to-charge (m/z)</b> of ionised molecules. <b>Proteomics</b> identifies and counts proteins in mixtures by comparison with databases, mostly via MS (bottom-up: digest → peptides; top-down: intact proteins).</p><p><b>m/z recipe:</b> Σ free amino acids − 18.015 per peptide bond. At very acidic pH, z = +1 (N-terminus) + one per K, R, H. Then m/z = (M + z·1.008)/z. FGKAEL → M = 663.8, z = 2, <b>m/z ≈ 332.9</b>.</p>`,
+      src: [s(48), s(49), ex("6c")] },
+    { id: "deg", label: "Degradation: ubiquitin, proteasome, PROTACs", x: 87, y: 89, kind: "qual",
+      body: `<p>At the end of its life a protein is tagged with <b>ubiquitin</b> and broken down by the <b>proteasome</b>, and its amino acids are recycled (close to a circular economy).</p><p><b>PROTACs</b> are bifunctional small molecules that bring a target protein together with the ubiquitinating enzyme, so the <b>target is degraded</b>. Many are in clinical trials, mostly against cancer.</p>`,
+      src: [s(53), s(54), s(55)] },
+  ],
+  edges: [
+    ["core", "levels"], ["core", "mis"], ["core", "enz"], ["core", "ab"],
+    ["levels", "aa"], ["aa", "fold"], ["fold", "ent"], ["ent", "elast"], ["elast", "idp"],
+    ["mis", "llps"], ["llps", "allo"], ["allo", "chan"], ["chan", "self"], ["self", "food"],
+    ["enz", "land"], ["land", "nitro"], ["nitro", "design"], ["design", "lib"], ["lib", "disp"],
+    ["ab", "nano"], ["nano", "venom"], ["venom", "prod"], ["prod", "ms"], ["ms", "deg"],
+    ["fold", "mis", "misfolding"], ["disp", "ab"], ["idp", "llps"], ["aa", "ms"]
+  ]
+});
+
+const W = document.getElementById("widgets");
+Bio.peptideLab(W, { seq: "FGKAEL", title: "Peptide lab (Exercise 6a/6c): type any sequence" });
+Widget.formula(W, {
+  title: "Energy barriers → rate ratios",
+  formula: "k₁ / k₂ = exp( −(ΔG‡₁ − ΔG‡₂) / RT ),  RT ≈ 2.5 kJ/mol at 300 K",
+  inputs: [
+    { id: "g1", label: "barrier ΔG‡₁", unit: "kJ/mol", min: 0, max: 100, value: 10, step: 0.5 },
+    { id: "g2", label: "barrier ΔG‡₂", unit: "kJ/mol", min: 0, max: 100, value: 25, step: 0.5 },
+    { id: "T", label: "temperature", unit: "K", min: 250, max: 400, value: 300, step: 1 },
+  ],
+  compute: v => { const RT = 8.314e-3 * v.T; return [{ label: "RT", value: RT, unit: "kJ/mol" }, { label: "k₁ / k₂", value: Math.exp(-(v.g1 - v.g2) / RT) }]; },
+  note: "Exercise 1c: 10 vs 25 kJ/mol → e⁶ ≈ 400. Each 2.5 kJ/mol is a factor of e."
+});
+Widget.formula(W, {
+  title: "Entropic spring: force to stretch a polymer",
+  formula: "f = 3 k<sub>B</sub>T R / (N l²) ; l = 2 l<sub>p</sub> ; N = L / l",
+  inputs: [
+    { id: "L", label: "contour length L", unit: "µm", min: 0.1, max: 100, value: 10, log: true },
+    { id: "lp", label: "persistence length l_p", unit: "nm", min: 0.5, max: 200, value: 50, log: true },
+    { id: "R", label: "end-to-end distance R", unit: "µm", min: 0.01, max: 50, value: 5, log: true },
+    { id: "T", label: "temperature T", unit: "K", min: 270, max: 370, value: 298, step: 1 },
+  ],
+  compute: v => { const l = 2 * v.lp * 1e-9, N = v.L * 1e-6 / l, f = 3 * 1.38e-23 * v.T * v.R * 1e-6 / (N * l * l);
+    return [{ label: "Kuhn length l", value: l * 1e9, unit: "nm" }, { label: "segments N", value: N }, { label: "force f", value: f * 1e15, unit: "fN" }]; },
+  note: "dsDNA (50 nm) → ≈60 fN. Set l_p = 2.2 nm (ssDNA): ≈23× more. Raise T: the force goes up."
+});
+Widget.formula(W, {
+  title: "Folding entropy vs. protein size",
+  formula: "TΔS = N · RT · ln ν",
+  inputs: [
+    { id: "N", label: "residues N", min: 10, max: 1000, value: 100, log: true, step: 1 },
+    { id: "nu", label: "conformations per residue ν", min: 2, max: 10, value: 3, step: 1 },
+  ],
+  compute: v => { const x = v.N * Math.log(v.nu); return [{ label: "TΔS", value: x * 2.5, unit: "kJ/mol" }, { label: "in units of k_BT", value: x }]; },
+});
+Widget.formula(W, {
+  title: "Mutant library size",
+  formula: "singles = 19 n ; doubles = n(n−1)/2 · 19² ; full randomisation = 20ⁿ",
+  inputs: [{ id: "n", label: "positions n", min: 1, max: 60, value: 25, step: 1 }],
+  compute: v => [{ label: "single mutants", value: 19 * v.n }, { label: "double mutants", value: v.n * (v.n - 1) / 2 * 361 }, { label: "all sequences", value: 20 ** v.n }],
+});
+Widget.formula(W, {
+  title: "Solid-phase peptide synthesis",
+  formula: "correct full-length fraction = yieldⁿ ; species ≤ 2ⁿ",
+  inputs: [
+    { id: "y", label: "coupling yield", min: 0.9, max: 0.999, value: 0.99 },
+    { id: "n", label: "couplings n", min: 1, max: 200, value: 68, step: 1 },
+  ],
+  compute: v => [{ label: "correct product", value: (100 * v.y ** v.n).toFixed(1) + " %" }, { label: "max n for > 50 %", value: Math.floor(Math.log(0.5) / Math.log(v.y)) }, { label: "possible species", value: 2 ** v.n }],
+});
+
+Quiz.render(document.getElementById("quiz"), [
+  { type: "mc", q: "What is the main driving force for a polypeptide to fold in water?",
+    options: ["Covalent bonds: forming many new disulfide bridges between residues", "Hydrogen bonds: folded proteins have far more than unfolded", "Hydrophobic effect: burying nonpolar side chains away from water", "Chain entropy: the folded chain has more possible conformations"],
+    answer: 2, why: "The hydrophobic effect (itself mostly entropic, from the water) drives folding. H-bond numbers are similar in both states, and chain entropy <i>opposes</i> folding (slide 8)." },
+  { type: "num", q: "Two enzymatic steps have barriers differing by 5 kJ/mol (RT = 2.5 kJ/mol). How many times faster is the lower-barrier step?", answer: 7.39,
+    why: "exp(5/2.5) = e² ≈ 7.4." },
+  { type: "num", q: "m/z of the peptide G K R at very acidic pH? (G 75.067, K 146.19, R 174.204 g/mol)", answer: 120.82, tol: 0.01,
+    why: "M = 395.46 − 2 × 18.015 = 359.43. z = 1 (N-term) + K + R = 3. m/z = (359.43 + 3 × 1.008)/3 ≈ 120.8." },
+  { type: "recall", q: "Translate the peptide A K W E L S into the HP model.",
+    answer: "<p><b>H P H P H P</b>: A (aliphatic) H, K (basic) P, W (aromatic) H, E (acidic) P, L (aliphatic) H, S (polar OH) P.</p>" },
+  { type: "num", q: "Directed evolution over 10 positions: how many distinct double mutants?", answer: 16245, tol: 0.01,
+    why: "C(10,2) · 19² = 45 · 361 = 16 245." },
+  { type: "num", q: "Roughly TΔS (kJ/mol) lost when a 150-residue protein folds, assuming 3 conformations per residue?", answer: 412,
+    why: "150 · 2.5 · ln 3 ≈ 412 kJ/mol. It scales linearly with N, so bigger proteins pay more." },
+  { type: "mc", q: "Which best defines allosteric regulation?",
+    options: ["Covalent cleavage of the protein by a specific protease", "Competition of two substrates for the same active site", "Irreversible unfolding of an enzyme at very high temperature", "Regulation by an effector binding outside the active site"],
+    answer: 3, why: "An effector binds elsewhere and changes the protein's activity through a structural change. Hemoglobin's cooperativity and Bohr effect are examples (slide 19)." },
+  { type: "num", q: "dsDNA (persistence length 50 nm) and ssDNA (2.2 nm) with the same contour length are stretched equally. How many times more force does ssDNA need?", answer: 22.7,
+    why: "N l² = L·l, so f ∝ 1/l, and the ratio = 50/2.2 ≈ 23." },
+  { type: "num", q: "100 mg of toxin with average molar mass 30 kDa, 4 IgG (150 kDa) needed per toxin. Grams of antibody?", answer: 2.0,
+    why: "0.1 g / 30 000 = 3.3 µmol toxin → ×4 = 13.3 µmol IgG → × 150 000 g/mol = 2.0 g." },
+  { type: "recall", q: "Why are nanobodies better suited than classical antibodies for some applications?",
+    answer: "<p>They are <b>small</b> (single domain), which means better tissue penetration, fast renal clearance and access to clefts or active sites. They are <b>stable against proteases and low pH</b> (possibly oral delivery), and easy to produce recombinantly (slides 43–44).</p>" },
+  { type: "recall", q: "What is the key idea of phage display, and what is it mostly used for?",
+    answer: "<p>It <b>links genotype to phenotype</b>: the phage carries the gene and displays the protein. You select binders (bind → wash → elute → amplify), then simply <b>sequence the DNA</b> of the winners. Mostly used to <b>select and improve antibodies and other binders</b> (slides 45–46).</p>" },
+  { type: "recall", q: "How are proteins degraded in cells, and how does that become a drug strategy?",
+    answer: "<p><b>Ubiquitin</b> tags mark proteins for the <b>proteasome</b>, which recycles their amino acids. <b>PROTACs</b> are bifunctional molecules that bring a disease protein to the ubiquitinating enzyme so the cell destroys it. Mostly in trials against cancer (slides 53–55).</p>" },
+], { id: "week3" });
+</script>
+</body>
+</html>

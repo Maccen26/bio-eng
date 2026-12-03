@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 · Microbiology</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+<nav class="crumbs"><a href="../reference/course-map.html">Course map</a><a href="0004-week-4-evolution-and-ecology.html">← Week 4</a><a href="../reference/formula-sheet.html#w5">Formula sheet</a><a href="../audio/week-5-microbiology.md">Audio guide</a><a href="0006-week-6-ai-and-big-data.html">Next: Week 6 →</a></nav>
+
+<p class="kicker">27020 Bioengineering · Week 5 · Lesson 0005</p>
+<h1>Microbes: engineers, failures and solutions</h1>
+<p class="lede">There are ~5×10³⁰ bacteria on Earth. Every engineered system operates in a microbial world, and microbes both cause failures (disease, corrosion, spoilage) and provide solutions (cell factories, biogas, CO₂ capture).</p>
+
+<div class="win"><strong>Your win from this lesson</strong>Do any bacterial growth calculation without slipping between log₂, ln and log₁₀, and answer every question on the microbiology exam list in two to three sentences.</div>
+
+<div class="callout quant"><b>Common traps (found in your <code>week_5.ipynb</code>)</b>
+<ul>
+<li><b>Generations ≠ orders of magnitude.</b> Growing from 1 to 10⁹ cells/ml takes log₂(10⁹) ≈ <b>30 generations</b>, not 9. Nine is log₁₀, the number of <i>tenfold</i> steps. Your Q3 code already had the 29.9; Q4 wrote 9.</li>
+<li><b>Units of g.</b> 60 min = <b>1 h</b>, so µ = 0.693 <b>h⁻¹</b> (the Q1 comment says seconds).</li>
+<li><b>"Inoculate" in microbiology</b> means <b>adding cells to a growth medium</b> to start a culture, not vaccinating someone.</li>
+<li>The growth law is <code>N = N₀·e<sup>µ(t−t₀)</sup></code>. Don't drop the µ (your Q1 markdown cell does).</li>
+</ul></div>
+
+<h2>1 · The map</h2>
+<p>Columns: <b>who they are</b> · <b>growth & evolution</b> · <b>failures</b> · <b>solutions</b>.</p>
+<div class="legend"><span class="l-core">central idea</span><span class="l-quant">calculate</span><span class="l-qual">explain</span></div>
+<div id="map"></div>
+
+<h2>2 · Play with the numbers</h2>
+<div id="widgets"></div>
+
+<h2>3 · Retrieval check</h2>
+<div id="quiz"></div>
+
+<h2>4 · Go deeper</h2>
+<div class="callout"><b>Primary source:</b> <a href="../course_material/knowlede_from_course/week_5/BIO6-microbes-fall2026.pdf#page=6" target="_blank">Microbiology slides (Lars Behrendt)</a>, paired with the <a href="../course_material/knowlede_from_course/week_5/List%20of%20possible%20exam%20questions%20from%20microbiology%20on%2027020.pdf" target="_blank">microbiology exam question list</a>. Your personal notes for this week are nearly empty, so this lesson and the <a href="../audio/week-5-microbiology.md">audio guide</a> are your notes.</div>
+<div class="ask"><b>Ask your teacher.</b> Ask Claude, for example: "derive µ = ln2/g from N = N₀e^(µt)", "explain the great plate count anomaly", "quiz me on the three gene-transfer routes".</div>
+<div class="next">
+  <a href="0004-week-4-evolution-and-ecology.html"><b>Previous</b>Week 4 · Evolution & ecology</a>
+  <a href="../audio/week-5-microbiology.md"><b>Audio</b>Week 5 talk-it-through guide</a>
+  <a href="0006-week-6-ai-and-big-data.html"><b>Next lesson</b>Week 6 · AI & big data</a>
+</div>
+</main>
+
+<script src="../assets/concept-map.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/quiz.js"></script>
+<script>
+const PDF = "../course_material/knowlede_from_course/week_5/BIO6-microbes-fall2026.pdf";
+const s = p => [`Microbes slides p.${p}`, `${PDF}#page=${p}`];
+const nb = ["your week_5.ipynb quiz answers", "../week_5.ipynb"];
+
+ConceptMap.render(document.getElementById("map"), {
+  id: "week5", height: 720,
+  nodes: [
+    { id: "core", label: "Earth is a microbial planet", x: 50, y: 6, kind: "core",
+      body: `<p>~<b>5×10³⁰ bacteria</b> on Earth. Microbes <b>are engineers</b> (biosynthetic and degradative pathways, 3D structures) and <b>can be engineered</b> (cell factories, food, synthetic biology, biocontrol, bioremediation).</p><p>All engineering is affected by microbes (contamination, corrosion, disease), and engineering affects microbiomes (reduced diversity, disturbed nutrient cycles). All other life depends on microbial reactions in the biogeochemical cycles.</p>`,
+      src: [s(4), s(5), s(7)] },
+    // who
+    { id: "groups", label: "Groups of microorganisms", x: 13, y: 19, kind: "qual",
+      body: `<ul><li><b>Viruses</b></li><li><b>Prokaryotes</b>: <b>Bacteria</b> and <b>Archaea</b></li><li><b>Eukaryotic microbes</b>: fungi (moulds, yeasts), algae, protozoa, slime molds (protists)</li></ul><p>Larger microbes (≳1 µm): algae (autotrophic, use CO₂, make O₂), protozoa (degrade organic matter, can be infectious), dinoflagellates (toxic "red tides").</p>`,
+      src: [s(8), s(10)] },
+    { id: "prok", label: "Bacteria & archaea vs. eukaryotes", x: 13, y: 33, kind: "qual",
+      body: `<p>What bacteria and archaea share, as opposed to eukaryotes: <b>no membrane-bound nucleus or organelles</b>. The DNA is typically a <b>single circular chromosome in the nucleoid</b>. They are small (~1 µm) and reproduce by <b>binary fission</b>.</p><p>The <b>Gram stain</b> distinguishes bacteria by the <b>thickness and composition of the cell wall</b>.</p><p>Pro-karyote: "before the kernel". Eu-karyote: "a good kernel".</p>`,
+      src: [s(9), ["week 5 prep quiz", "../course_material/knowlede_from_course/week_5/QUIZ.MD"]] },
+    { id: "niche", label: "Microbes in every niche", x: 13, y: 47, kind: "qual",
+      body: `<p><b>Yes, essentially all niches on the planet harbour microorganisms</b>: hot springs, salt lakes, black smokers, deep underground, under Antarctic ice, the deep sea, up to 50 km into the atmosphere (BIO1 p.45), inside other organisms, and on every surface.</p>`,
+      src: [s(7), ["BIO1 slides p.45", "../course_material/knowlede_from_course/week_1/BIO1_with_comments%20-%20Copy.pdf#page=45"]] },
+    { id: "rrna", label: "rRNA genes as a molecular clock", x: 13, y: 61, kind: "qual",
+      body: `<p>Sequence differences act as molecular clocks if mutations accumulate at a roughly constant, random rate. A good chronometer must be <b>present in all organisms</b>, have the <b>same function</b> everywhere, be <b>conserved</b>, and be <b>long enough</b> for statistics.</p><p>The ribosomal RNA gene fits all four. <b>Carl Woese (1977)</b> used it to discover the <b>Archaea</b> as a separate domain and to build a quantitative tree of life.</p>`,
+      src: [s(44), s(45)] },
+    { id: "energy", label: "Energy & carbon sources", x: 13, y: 75, kind: "qual",
+      body: `<p><b>Energy</b>: photosynthesis (oxygenic or anoxygenic), fermentation, aerobic respiration, and anaerobic respiration with &gt;20 electron acceptors (Fe³⁺, SO₄²⁻, NO₃⁻…).</p><p><b>Carbon</b>: CO₂ (<b>autotrophs</b>) or organic molecules (<b>heterotrophs</b>).</p><p>Compared with microbes, "humans are primitive": we need O₂ and organic carbon.</p>`,
+      src: [s(47)] },
+    { id: "omics", label: "Measuring abundance & function", x: 13, y: 89, kind: "qual",
+      body: `<p><b>Abundance:</b> microscopy or DNA-based counts. Only a small part of a microbiome grows on plates: total counts are 10–100× higher than colony counts (the <b>great plate count anomaly</b>). Metataxonomics (sequencing a marker gene like 16S rRNA) identifies who is there.</p><p><b>Function:</b> metagenomics (all genes, with metagenome-assembled genomes), metatranscriptomics (all mRNA, so what is <i>active</i>), proteomics, metabolomics.</p>`,
+      src: [s(27), s(28), s(29)] },
+    // growth & evolution
+    { id: "growth", label: "Exponential growth: µ = ln2 / g", x: 37, y: 19, kind: "quant",
+      body: `<p>Generation time <b>g</b>: 1 cell → 2 (10–20 min for vibrios, 20–50 h for <i>Pelagibacter</i>). Specific growth rate <b>µ</b> (h⁻¹).</p><p><code>N(t) = N₀ · e^(µ(t−t₀))</code><br><code>µ = (ln N − ln N₀)/(t − t₀) = 2.303·(log N − log N₀)/(t − t₀)</code><br><code>µ = ln 2 / g = 0.693 / g</code></p><p>g = 60 min → µ = 0.693 h⁻¹. g = 20 min → µ = 2.08 h⁻¹.</p><p>Growth depends on species, environment (T, pH, salinity, pressure, structure), nutrients, host and neighbours.</p>`,
+      src: [s(32), s(34)] },
+    { id: "gens", label: "Generations & inoculum planning", x: 37, y: 33, kind: "quant",
+      body: `<p>Number of generations: <code>n = log₂(N/N₀) = ln(N/N₀)/ln 2</code>. Time: <code>t = n · g</code>.</p><p>1 → 10⁹ cells/ml: n ≈ <b>30</b>. With g = 20 min that is ≈ 10 h.</p><p>Back-calculating the inoculum: <code>N₀ = N / e^(µt)</code>. To hit 10⁹ after 9.9 h with µ = 0.693 h⁻¹: N₀ ≈ <b>1×10⁶ cells/ml</b>.</p>`,
+      src: [s(34), nb] },
+    { id: "het", label: "Heterogeneity in a population", x: 37, y: 47, kind: "qual",
+      body: `<p>Even a pure culture from <b>one</b> cell diversifies. In <i>B. subtilis</i>, some cells express motility genes, some make biofilm matrix, some form spores, some become competent (take up DNA).</p><p><b>Advantage:</b> bet-hedging. Whatever happens next, part of the population is pre-adapted (e.g. <b>persisters</b> survive antibiotics). Bulk averages hide this, so single-cell methods like microfluidics reveal it.</p>`,
+      src: [s(35), s(36), s(39)] },
+    { id: "grad", label: "Gradients: t ~ L²/D", x: 37, y: 61, kind: "quant",
+      body: `<p>Microbes live in <b>physics-imposed gradients</b>. Transport limits create chemical gradients, gradients create spatially distinct niches, and different metabolisms occupy different depths (e.g. in biofilms).</p><p>Diffusion time scales with distance squared, <code>t ~ L²/D</code> (the same physics as BIO1).</p>`,
+      src: [s(37), s(38)] },
+    { id: "fast", label: "Why bacteria evolve so fast", x: 37, y: 75, kind: "qual",
+      body: `<ul><li><b>Variation is constantly generated</b>: replication errors every generation, with mutation rates 10⁻⁶–10⁻⁹ (hypermutators ~10⁻⁵), across huge populations with short generation times</li><li><b>Genes flow between cells</b>: plasmids, phages, transposons, environmental DNA</li><li><b>Selection amplifies</b> functional variants, e.g. antibiotics rapidly enrich resistant cells (Kishony mega-plate experiment)</li></ul>`,
+      src: [s(40)] },
+    { id: "hgt", label: "Gene transfer: three main routes", x: 37, y: 89, kind: "qual",
+      body: `<p><b>Vertical</b>: parent → offspring. <b>Horizontal</b>:</p><ul><li><b>Conjugation</b>: direct cell–cell contact</li><li><b>Transduction</b>: via a virus (phage)</li><li><b>Transformation</b>: uptake of free DNA from the environment</li><li>(gene transfer agents: virus-like particles encoded by the prokaryote itself)</li></ul>`,
+      src: [s(41), s(42)] },
+    // failures
+    { id: "harm", label: "Adverse effects of microbes", x: 63, y: 19, kind: "qual",
+      body: `<p><b>Disease</b> (e.g. <i>Streptococcus pyogenes</i>; Koch's postulates link a microbe to a disease). <b>Food loss</b>: FAO estimates &gt;25% of food production is lost after harvest to microbial growth. <b>Corrosion</b> and degradation of materials (concrete, steel). <b>Contamination</b> of products. <b>Toxins</b> (red tides, domoic acid).</p>`,
+      src: [s(18), s(19), s(56)] },
+    { id: "bf", label: "Biofilms", x: 63, y: 33, kind: "qual",
+      body: `<p>Most microbes live <b>attached</b>, in structured, surface-attached communities embedded in a self-made matrix (cells + extracellular polysaccharides, eDNA, water). Examples: stromatolites, gut, ship hulls, hot-spring microbial mats.</p><p><b>Why they're hard to kill:</b> the matrix shields against antibiotics, disinfectants, UV and grazers. The <b>inner cells grow slowly</b>, so antibiotics that need active growth don't work. They are dense, mixed <b>hotspots for horizontal gene transfer</b>.</p>`,
+      src: [s(52), s(54), s(55)] },
+    { id: "bfpm", label: "Biofilms: pros, cons & control", x: 63, y: 47, kind: "qual",
+      body: `<p><b>Disadvantages:</b> higher fuel use for ships, corrosion, implant and chronic infections, contaminated products.</p><p><b>Advantages:</b> wastewater treatment (activated sludge), the gut microbiome, plant-protective bacteria (more <i>B. subtilis</i> biofilm → better tomato protection), industrial fermentation, self-healing <b>bio-concrete</b>.</p><p><b>Control:</b> antimicrobial surfaces (silver, triclosan, which bring resistance), heavy-metal paints (environmental harm), enzymes that dissolve biofilm, repellent surfaces (PEG coatings).</p>`,
+      src: [s(55), s(57), s(58), s(59), s(62)] },
+    { id: "res", label: "Why antibiotic resistance arises", x: 63, y: 61, kind: "qual",
+      body: `<p>Resistance is an <b>evolutionary consequence</b>: <b>selection under chemical pressure</b> (antibiotic use) enriches resistant mutants, <b>horizontal gene transfer</b> spreads resistance genes, and they <b>spread rapidly worldwide</b>. For each major antibiotic class, resistance appeared soon after commercial use.</p><p>Resistance <b>always existed</b>: antibiotics come from microbes (penicillin from a fungus, nystatin from a bacterium), and vancomycin-resistance genes (VanHAX) were found in 30 000-year-old permafrost.</p><p>Mechanisms: changed target, efflux pumps, antibiotic-degrading enzymes.</p>`,
+      src: [s(52), s(63), s(64), s(68), s(70)] },
+    { id: "disc", label: "Discovering new antibiotics", x: 63, y: 75, kind: "qual",
+      body: `<p><b>Where:</b> soil actinobacteria (<i>Streptomyces</i>, <i>Amycolatopsis</i>), and especially <b>marine sediments</b>, which have the highest biosynthetic potential (also permafrost).</p><p><b>How (genome-driven):</b> sequence genomes or metagenomes → find <b>biosynthetic gene clusters</b> (BGCs) with <b>antiSMASH</b> (profile hidden Markov models) → predict the chemical structure → <b>prioritise with ML/AI</b> (70–90% of BGC chemistry is unknown). Plus MS/MS molecular networking (GNPS).</p>`,
+      src: [s(65), s(72), s(73), s(75)] },
+    { id: "strat", label: "Fighting resistance", x: 63, y: 89, kind: "qual",
+      body: `<ul><li><b>Reduce selection pressure</b>: prudent use, stewardship, regulation</li><li><b>Discover and design new antimicrobials</b>: new modes of action, genome mining, ML/AI, synthetic biology</li><li><b>Move beyond classical antibiotics</b>: vaccines, probiotics, <b>targeting virulence instead of growth</b> (less selection for resistance), nanobodies/antibodies, phage therapy (BIO4)</li></ul>`,
+      src: [s(71)] },
+    // solutions
+    { id: "uses", label: "Biotechnological uses", x: 87, y: 19, kind: "qual",
+      body: `<ul><li><b>Biogeochemical cycles</b> (C, N, S…) that keep Earth habitable</li><li><b>Drugs & technology aids</b>: enzymes, antibiotics, colours from microbes. Human proteins (insulin, GLP-1 analogues, growth hormone) are made in microbial cell factories, and some drugs in yeast</li><li><b>Food, drinks, feed</b></li><li><b>Wastewater treatment, bioremediation</b></li></ul>`,
+      src: [s(20), s(21), s(22), s(23), s(24)] },
+    { id: "synbio", label: "Synthetic biology", x: 87, y: 33, kind: "qual",
+      body: `<p><b>Combining genes, often from different organisms, into a host microbe to create novel processes or products</b> (drugs, biofuels, materials): treating biology as an engineering discipline with standardised parts (see BIO2, iGEM).</p>`,
+      src: [s(4), s(23)] },
+    { id: "co2", label: "Ocean CO₂ capture", x: 87, y: 47, kind: "qual",
+      body: `<p><i>Emiliania huxleyi</i> (a coccolithophore alga) is autotrophic and photosynthetic. It stores CO₂ as <b>calcium carbonate</b> plates that <b>sink</b> and deposit carbon on the ocean floor. Its DMSP → DMS products also seed clouds.</p><p><b>Facilitate it:</b> ocean productivity is <b>iron-limited</b>, so <b>iron fertilisation</b> boosts algal growth (up to 3×). <b>Risk:</b> toxic blooms (<i>Pseudo-nitzschia</i>, domoic acid). Glacial rock flour is a natural alternative. <b>Threat:</b> acidification (pH 8.18 → ~7.8 by 2100) dissolves carbonate.</p>`,
+      src: [s(11), s(12), s(13), s(14), s(15), s(16)] },
+    { id: "gas", label: "Biogas & Power-to-X", x: 87, y: 61, kind: "qual",
+      body: `<p>Microbes produce <b>methane</b> from CO₂ and syngas. In <b>Power-to-X</b>, surplus wind power splits water into H₂, and microbes use H₂ to reduce CO₂ to CH₄ (biogas), which can be stored, piped and burned. Example: Nature Energy (Denmark).</p><p>Methanogens are strictly <b>anaerobic archaea</b>. <b>Methanotrophs</b> oxidise methane, e.g. as a landfill biocover.</p>`,
+      src: [s(48), s(49), s(50), nb] },
+    { id: "conc", label: "Bio-concrete", x: 87, y: 75, kind: "qual",
+      body: `<p>Bacteria are added to concrete. Their <b>urease</b> splits urea into NH₃ + CO₂, which forms carbonate, which precipitates with calcium as <b>CaCO₃ that fills cracks</b> (microbially induced calcium carbonate precipitation): self-healing concrete.</p>`,
+      src: [s(62)] },
+    { id: "mb", label: "Microbiomes & health", x: 87, y: 89, kind: "qual",
+      body: `<p>A <b>microbiome</b> is the community of microorganisms living together in a defined habitat. <b>Fecal microbiome transplants</b> can treat <i>C. difficile</i> infection, and possibly IBD, IBS, metabolic and neuropsychiatric conditions (gut–brain axis). Metagenomics tracks which species establish themselves. Loss of microbial diversity destabilises systems (nutrient cycling, soil fertility, health).</p>`,
+      src: [s(24), s(26), s(31)] },
+  ],
+  edges: [
+    ["core", "groups"], ["core", "growth"], ["core", "harm"], ["core", "uses"],
+    ["groups", "prok"], ["prok", "niche"], ["niche", "rrna"], ["rrna", "energy"], ["energy", "omics"],
+    ["growth", "gens"], ["gens", "het"], ["het", "grad"], ["grad", "fast"], ["fast", "hgt"],
+    ["harm", "bf"], ["bf", "bfpm"], ["bfpm", "res"], ["res", "disc"], ["disc", "strat"],
+    ["uses", "synbio"], ["synbio", "co2"], ["co2", "gas"], ["gas", "conc"], ["conc", "mb"],
+    ["hgt", "res", "spreads"], ["bfpm", "conc"], ["omics", "disc", "genome mining"], ["energy", "gas"]
+  ]
+});
+
+const W = document.getElementById("widgets");
+Widget.formula(W, {
+  title: "Bacterial growth: forward",
+  formula: "µ = ln2 / g ;  N(t) = N₀ e<sup>µt</sup> ;  generations n = log₂(N/N₀)",
+  inputs: [
+    { id: "g", label: "generation time g", unit: "min", min: 5, max: 3000, value: 20, log: true },
+    { id: "N0", label: "inoculum N₀", unit: "cells/ml", min: 1, max: 1e8, value: 1, log: true },
+    { id: "t", label: "time t", unit: "h", min: 0.1, max: 100, value: 10, log: true },
+  ],
+  compute: v => { const mu = Math.log(2) / (v.g / 60), N = v.N0 * Math.exp(mu * v.t);
+    return [{ label: "µ", value: mu, unit: "h⁻¹" }, { label: "N(t)", value: N, unit: "cells/ml" }, { label: "generations", value: Math.log2(N / v.N0) }, { label: "tenfold steps (log₁₀)", value: Math.log10(N / v.N0) }]; },
+  note: "Compare the last two outputs: generations (log₂) are ≈3.3× more than tenfold steps (log₁₀). That is the trap from Q4."
+});
+Widget.formula(W, {
+  title: "Bacterial growth: plan the inoculum",
+  formula: "N₀ = N<sub>target</sub> / e<sup>µt</sup>",
+  inputs: [
+    { id: "g", label: "generation time g", unit: "min", min: 5, max: 600, value: 60, log: true },
+    { id: "N", label: "target density", unit: "cells/ml", min: 1e3, max: 1e10, value: 1e9, log: true },
+    { id: "t", label: "time available", unit: "h", min: 0.5, max: 48, value: 9.9 },
+  ],
+  compute: v => { const mu = Math.log(2) / (v.g / 60); return [{ label: "µ", value: mu, unit: "h⁻¹" }, { label: "required N₀", value: v.N / Math.exp(mu * v.t), unit: "cells/ml" }]; },
+  note: "Exercise: g = 60 min, 10⁹ after 9.9 h → N₀ ≈ 1×10⁶ cells/ml."
+});
+Widget.formula(W, {
+  title: "How deep can a gradient reach? (diffusion into a biofilm)",
+  formula: "t ≈ L² / (2D)",
+  inputs: [
+    { id: "L", label: "depth L", unit: "µm", min: 1, max: 10000, value: 100, log: true },
+    { id: "D", label: "diffusion coefficient D", unit: "µm²/s", min: 10, max: 2000, value: 500, log: true },
+  ],
+  compute: v => [{ label: "diffusion time", value: v.L ** 2 / (2 * v.D), unit: "s" }],
+  note: "Oxygen and nutrients take ~10 s to reach 100 µm but hours to reach a few mm, so deep biofilm layers become anoxic, slow-growing niches."
+});
+
+Quiz.render(document.getElementById("quiz"), [
+  { type: "num", q: "Generation time 30 min. Specific growth rate µ?", answer: 1.386, unit: "h⁻¹", tol: 0.05,
+    why: "µ = ln2 / 0.5 h = 1.39 h⁻¹." },
+  { type: "num", q: "How many generations to grow from 10² to 10⁸ cells/ml?", answer: 19.93, tol: 0.05,
+    why: "log₂(10⁶) = 6 · log₂10 ≈ 6 · 3.32 ≈ 20 generations. (Six would be the tenfold steps, which is the log₁₀ trap.)" },
+  { type: "num", q: "g = 20 min. How many hours from 10³ to 10⁹ cells/ml?", answer: 6.64, unit: "h", tol: 0.05,
+    why: "n = log₂(10⁶) ≈ 19.9 generations × 20 min ≈ 399 min ≈ 6.6 h." },
+  { type: "num", q: "You need 10⁹ cells/ml in 6 h with g = 60 min. What inoculum?", answer: 1.5625e7, unit: "cells/ml", tol: 0.05,
+    why: "Six generations → ×2⁶ = 64. N₀ = 10⁹/64 ≈ 1.6×10⁷ cells/ml." },
+  { type: "num", q: "A culture goes from 1×10⁴ to 8×10⁴ cells/ml in 1.5 h. Specific growth rate µ?", answer: 1.386, unit: "h⁻¹", tol: 0.05,
+    why: "µ = (ln 8×10⁴ − ln 10⁴)/1.5 = ln 8 / 1.5 ≈ 1.39 h⁻¹ (three doublings, so g = 30 min)." },
+  { type: "mc", q: "What do bacteria and archaea have in common, as opposed to eukaryotes?",
+    options: ["A membrane-bound nucleus and many internal membrane organelles", "They reproduce by mitosis and have linear chromosomes", "No membrane-bound nucleus; DNA as a circular chromosome", "They lack ribosomes and depend on host machinery"],
+    answer: 2, why: "Both are prokaryotes: no nucleus or organelles, a circular chromosome in the nucleoid, binary fission. Viruses are the ones that lack ribosomes." },
+  { type: "mc", q: "Why is the rRNA gene a good phylogenetic marker for all life?",
+    options: ["Present in all life, same function, conserved, long enough", "Found only in bacteria, mutates fast, short and variable", "It encodes most proteins, so it shows every adaptation", "It is never mutated, so all organisms share it"],
+    answer: 0, why: "Those are exactly the four requirements for a molecular chronometer (slide p.44). It mutates slowly, but not never, which is why differences can measure distance." },
+  { type: "recall", q: "Name one advantage and one disadvantage of bacterial biofilms, and say why they are hard to kill.",
+    answer: "<p><b>Advantage</b>: wastewater treatment, gut health, plant protection, bio-concrete. <b>Disadvantage</b>: chronic and implant infections, corrosion, extra ship fuel, product contamination. <b>Hard to kill</b>: the matrix shields cells, the slow-growing inner cells escape growth-dependent antibiotics, and they are hotspots for gene transfer.</p>" },
+  { type: "recall", q: "Why do bacteria become antibiotic resistant, and why so fast?",
+    answer: "<p>Antibiotic use creates <b>selection pressure</b> that enriches resistant variants. Huge populations with short generation times and mutation rates of 10⁻⁶–10⁻⁹ constantly produce variants, and <b>horizontal gene transfer</b> (conjugation, transduction, transformation) spreads resistance genes, which then spread globally. Resistance genes existed long before humans.</p>" },
+  { type: "recall", q: "How can you determine (a) the abundance and (b) the functions of microorganisms in a niche?",
+    answer: "<p>(a) Microscopy or DNA-based counting, plus marker-gene sequencing (16S rRNA, metataxonomics). Plate counts underestimate by 10–100× (the great plate count anomaly). (b) Metagenomics (which genes are present), metatranscriptomics (which are active), proteomics and metabolomics.</p>" },
+  { type: "recall", q: "How can CO₂ absorption by the ocean be facilitated, and what is the risk?",
+    answer: "<p>Ocean primary production is <b>iron-limited</b>, so adding iron (or glacial rock flour) stimulates algae such as coccolithophores, which fix CO₂ and sink as carbonate. <b>Risks</b>: toxic algal blooms (domoic acid), unknown ecosystem effects. Acidification also threatens carbonate formation.</p>" },
+  { type: "recall", q: "What is the advantage of heterogeneity in a clonal microbial population?",
+    answer: "<p><b>Bet-hedging</b>: different cells express different programs (motility, matrix, spores, competence, dormancy). When conditions change suddenly, e.g. an antibiotic, some cells are already prepared and the population survives (persisters).</p>" },
+], { id: "week5" });
+</script>
+</body>
+</html>

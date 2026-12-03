@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 · AI and Big Data</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .demo svg { width: 100%; height: auto; background: var(--bg); border-radius: 8px; }
+  .demo .axis { stroke: var(--rule); }
+  .demo .curve { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .demo .truth { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; stroke-width: 1.5; }
+  .demo .tr { fill: var(--quant); }
+  .demo .te { fill: var(--surface); stroke: var(--qual); stroke-width: 2; }
+  .demo canvas { width: 100%; max-width: 320px; image-rendering: pixelated; border-radius: 8px; display: block; margin: 8px 0; }
+  .demo .stats { display: flex; gap: 22px; flex-wrap: wrap; font-family: var(--sans); font-size: .85rem; }
+  .demo .stats b { font-family: var(--mono); font-size: 1.05rem; display: block; }
+</style>
+</head>
+<body>
+<main>
+<nav class="crumbs"><a href="../reference/course-map.html">Course map</a><a href="0005-week-5-microbiology.html">← Week 5</a><a href="../audio/week-6-ai-and-big-data.md">Audio guide</a></nav>
+
+<p class="kicker">27020 Bioengineering · Week 6 · Lesson 0006</p>
+<h1>AI and big data in biology</h1>
+<p class="lede">"AI is transforming biology from a discovery into an engineering discipline." This week's exam questions are conceptual multiple choice: what the data is, how machine learning works, and what AlphaFold and diffusion models changed.</p>
+
+<div class="win"><strong>Your win from this lesson</strong>Explain overfitting, data splits, attention, transfer learning and denoising diffusion in your own words, with two working mini-demos to point to. Answer all 16 example exam questions.</div>
+
+<h2>1 · The map</h2>
+<p>Columns: <b>the data</b> · <b>machine-learning basics</b> · <b>deep learning tools</b> · <b>applications</b>.</p>
+<div class="legend"><span class="l-core">central idea</span><span class="l-qual">explain</span></div>
+<div id="map"></div>
+
+<h2>2 · See it happen</h2>
+<div class="card demo" id="overfit">
+  <h3 style="margin-top:0">Overfitting, live</h3>
+  <p class="small">Blue dots = <b>training</b> data, green rings = <b>test</b> data the model never sees, dashed line = the true function. Move the slider to change model complexity (polynomial degree). Watch the <b>test</b> error.</p>
+  <input type="range" id="deg" min="0" max="11" value="1"><div class="small">degree: <b id="degv">1</b></div>
+  <svg viewBox="0 0 600 300" id="ofsvg" role="img" aria-label="Polynomial fit to training and test points"></svg>
+  <div class="stats"><div>training error<b id="trE"></b></div><div>test error<b id="teE"></b></div><div>verdict<b id="verd"></b></div></div>
+  <p class="small">Low degree <b>underfits</b> (both errors high). Very high degree <b>overfits</b>: it threads every training point but fails on new data. This is why you hold out a <b>validation</b> set to pick the complexity and keep a <b>test</b> set untouched for the final, unbiased score.</p>
+</div>
+<div class="card demo" id="diff">
+  <h3 style="margin-top:0">Denoising diffusion, the forward process</h3>
+  <p class="small">Slide right: noise is added step by step until only noise is left. A diffusion model is trained to <b>predict and remove that noise one step at a time</b>, so it can start from pure noise and generate something new. RFdiffusion does this with <b>protein backbones</b> instead of pixels (slides p.74–78).</p>
+  <input type="range" id="noise" min="0" max="100" value="0"><div class="small">noise level: <b id="nv">0%</b></div>
+  <canvas id="cv" width="24" height="24"></canvas>
+</div>
+
+<h2>3 · Retrieval check</h2>
+<div id="quiz"></div>
+
+<h2>4 · Go deeper</h2>
+<div class="callout"><b>Primary source:</b> <a href="../course_material/knowlede_from_course/week_6/BIO-%20M06%20-%20AI%20and%20big%20data%20in%20biology_2026_Fall.pdf#page=7" target="_blank">M06 slides (Timothy Jenkins)</a>, the <a href="../course_material/knowlede_from_course/week_6/All%2520Exam%2520questions%2520with%2520answers.pdf" target="_blank">example exam questions with answers</a>, and the review the lecture builds on: Greener, Kandathil, Moffat & Jones, <a href="https://doi.org/10.1038/s41580-021-00407-0" target="_blank"><i>A guide to machine learning for biologists</i></a>, Nat Rev Mol Cell Biol 2022.</div>
+<div class="ask"><b>Ask your teacher.</b> Ask Claude, for example: "explain attention with a protein sequence example", "why can AlphaFold learn physics it was never told?", "give me 10 new MCQs in the exam's style".</div>
+<div class="next">
+  <a href="0005-week-5-microbiology.html"><b>Previous</b>Week 5 · Microbiology</a>
+  <a href="../audio/week-6-ai-and-big-data.md"><b>Audio</b>Week 6 talk-it-through guide</a>
+  <a href="../reference/course-map.html"><b>Back to</b>Course map & spaced review plan</a>
+</div>
+</main>
+
+<script src="../assets/concept-map.js"></script>
+<script src="../assets/quiz.js"></script>
+<script>
+const PDF = "../course_material/knowlede_from_course/week_6/BIO-%20M06%20-%20AI%20and%20big%20data%20in%20biology_2026_Fall.pdf";
+const KEY = ["exam questions with answers", "../course_material/knowlede_from_course/week_6/All%2520Exam%2520questions%2520with%2520answers.pdf"];
+const s = p => [`M06 slides p.${p}`, `${PDF}#page=${p}`];
+
+ConceptMap.render(document.getElementById("map"), {
+  id: "week6", height: 720,
+  nodes: [
+    { id: "core", label: "AI turns biology into an engineering discipline", x: 50, y: 6, kind: "core",
+      body: `<p>Biology is an extreme-scale data problem: cells are self-replicating chemical factories, proteins are nanoscale machines, and DNA is a 3-billion-character codebase. "AI is becoming biology's compiler."</p><p>The two learning objectives: know <b>what types of data</b> biology provides, and describe <b>how computational and ML approaches</b> are used on them.</p>`,
+      src: [s(7), s(8)] },
+    // data
+    { id: "big", label: "Why biology is \"big data\"", x: 13, y: 19, kind: "qual",
+      body: `<p>Not only because of size, but because understanding requires <b>integrating heterogeneous, multi-scale data types with different statistical properties</b>.</p><p>Biological systems are hard to model because processes are governed by <b>stochastic interactions across many coupled spatial and temporal scales</b>.</p>`,
+      src: [s(20), s(24)] },
+    { id: "omics", label: "What data biology produces", x: 13, y: 33, kind: "qual",
+      body: `<p>The "omics": <b>genomics</b> (the first human genome took 13 years, now thousands can be analysed overnight), transcriptomics, <b>proteomics</b> (mostly <b>mass-spectrometry data</b>, which needs AI/big-data tools), metabolomics, plus imaging.</p><p>Success stories: personal genomics, tracking SARS-CoV-2 variants.</p>`,
+      src: [s(10), s(11), s(13), KEY] },
+    { id: "multi", label: "Multi-omics integration", x: 13, y: 47, kind: "qual",
+      body: `<p>Combining genomics, proteomics and imaging improves disease models because <b>different modalities capture complementary processes at different scales</b>. More data alone doesn't help; complementary data does.</p><p><b>Protein–protein interactions</b> need big data because the number of <b>potential interactions is huge and complex</b>.</p>`,
+      src: [s(14), s(22), KEY] },
+    { id: "hard", label: "Why biology is hard for AI", x: 13, y: 61, kind: "qual",
+      body: `<ul><li><b>Noisy</b> data</li><li><b>Few labels</b></li><li><b>Expensive experiments</b></li><li><b>High dimensionality</b></li><li><b>Physics constraints</b></li></ul>`,
+      src: [s(44)] },
+    { id: "bias", label: "Dataset bias", x: 13, y: 75, kind: "qual",
+      body: `<p>Databases over-represent <b>well-studied proteins</b>. A model trained on them may <b>not recognise less common proteins</b>. The same goes for bias in medical AI (who is in the training data?), which is an ethical issue as well as a technical one.</p>`,
+      src: [KEY, s(115)] },
+    { id: "db", label: "Databases", x: 13, y: 89, kind: "qual",
+      body: `<p><b>Protein Data Bank (PDB)</b>: experimentally solved 3D <b>structures</b>, the training data for structure models. <b>AlphaFold Protein Structure Database</b> / UniProt: ~200 million <i>predicted</i> structures.</p><p>Not structure databases: <b>GenBank</b> (sequences), <b>NCBI Taxonomy</b> (classification), <b>BLAST</b> (a sequence-search tool).</p>`,
+      src: [s(62), s(63), KEY] },
+    // ML basics
+    { id: "aiml", label: "AI ⊃ ML ⊃ DL", x: 37, y: 19, kind: "qual",
+      body: `<p><b>Machine learning</b> is a subset of AI: systems that learn from data rather than explicit rules. <b>Deep learning</b> is ML with <b>neural networks with three or more layers</b>.</p>`,
+      src: [s(26), KEY] },
+    { id: "para", label: "Supervised · unsupervised · reinforcement", x: 37, y: 33, kind: "qual",
+      body: `<ul><li><b>Supervised</b>: labelled data. "A teacher gives questions and answers."</li><li><b>Unsupervised</b>: no labels, so find structure. "Sort a box of photos without knowing the labels."</li><li><b>Reinforcement</b>: an agent acts in an environment and gets rewards or penalties. "Training a dog: reward when it sits."</li></ul>`,
+      src: [s(28), KEY] },
+    { id: "train", label: "Training = minimising prediction error", x: 37, y: 47, kind: "qual",
+      body: `<p>From an optimisation perspective, supervised learning is <b>searching parameter space to minimise an objective (loss) function defined by prediction error</b>. Choosing a method depends on the data size and type, and on whether you need interpretability.</p>`,
+      src: [s(30), s(31), s(40)] },
+    { id: "split", label: "Train / validation / test", x: 37, y: 61, kind: "qual",
+      body: `<p><b>Training</b> set: fit the parameters. <b>Validation</b> set: tune hyperparameters and choose the model. <b>Test</b> set: <b>unbiased</b> final evaluation on unseen data. Never let test data leak into training.</p>`,
+      src: [s(31), KEY] },
+    { id: "over", label: "Overfitting", x: 37, y: 75, kind: "qual",
+      body: `<p>The model is tuned so closely to the training data that it captures <b>noise and spurious correlations</b>, so it performs well on training data and <b>poorly on new data</b>. Remedies: more or more diverse data, simpler models, regularisation, early stopping on validation loss. See the live demo below.</p>`,
+      src: [s(36), KEY] },
+    { id: "trad", label: "Traditional ML methods", x: 37, y: 89, kind: "qual",
+      body: `<ul><li><b>Linear regression</b>: e.g. predicting gene expression from sequence</li><li><b>Random forests</b>: classifying active vs. inactive compounds in drug discovery</li><li><b>Support vector machines</b>: predicting which parts of a protein an antibody binds</li></ul>`,
+      src: [s(33)] },
+    // deep learning
+    { id: "nn", label: "Neural networks", x: 63, y: 19, kind: "qual",
+      body: `<p>A series of algorithms that <b>recognise underlying relationships in data</b> through layers of connected units, loosely inspired by the brain. They are useful for sequences and structures because they <b>approximate complex nonlinear functions without hand-made feature engineering</b>. They do <i>not</i> guarantee generalisation or remove the need for experiments.</p>`,
+      src: [s(34), s(38), KEY] },
+    { id: "cnn", label: "Convolutional layers", x: 63, y: 33, kind: "qual",
+      body: `<p>Many deep-learning models in protein science use <b>convolutional layers</b> to recognise <b>local sequence patterns</b> (motifs), the way image networks detect edges. Neural networks help predict structure by <b>recognising patterns in sequence data</b>.</p>`,
+      src: [s(34), KEY] },
+    { id: "attn", label: "Transformers & attention", x: 63, y: 47, kind: "qual",
+      body: `<p><b>Attention</b> lets the model <b>focus on specific parts of the input</b>, dynamically weighing how important each position is for every other. Transformers suit proteins because they <b>learn contextual relationships between distant sequence positions</b>: residues far apart in sequence can be close in the fold.</p>`,
+      src: [s(60), s(61), KEY] },
+    { id: "tl", label: "Transfer learning", x: 63, y: 61, kind: "qual",
+      body: `<p>Take a model <b>pre-trained</b> on a big general dataset and <b>fine-tune</b> it on a smaller specific task. Advantage: <b>faster and often more accurate training</b>, which matters when labelled biological data is scarce.</p>`,
+      src: [KEY] },
+    { id: "dd", label: "Denoising diffusion", x: 63, y: 75, kind: "qual",
+      body: `<p>Gradually <b>add noise</b> to the data, train a network to <b>reverse</b> the process step by step, then generate new samples from pure noise. This is the idea behind image generators (Midjourney) and <b>RFdiffusion</b> for proteins.</p>`,
+      src: [s(74), s(76), s(78), KEY] },
+    { id: "why", label: "What AlphaFold's success tells us", x: 63, y: 89, kind: "qual",
+      body: `<p><b>Statistical learning from large structural datasets can capture implicit physical constraints</b>, so a model can learn the rules of folding without being told the physics. Physics-based simulation is still useful, and experimental validation is still crucial.</p>`,
+      src: [s(64), s(66)] },
+    // applications
+    { id: "fold", label: "The structure-prediction problem", x: 87, y: 19, kind: "qual",
+      body: `<p>Predict the <b>3D arrangement of amino acids from the sequence</b>. It was historically hard because folding depends on <b>complex non-local atomic interactions in a vast conformational search space</b> (Levinthal, BIO3). Structure matters because it most directly enables <b>rational design of molecules that target specific binding interfaces</b>.</p>`,
+      src: [s(53), s(64), s(68)] },
+    { id: "af", label: "AlphaFold", x: 87, y: 33, kind: "qual",
+      body: `<p>DeepMind's <b>AlphaFold</b> (AlphaFold2, a transformer-based architecture) was the breakthrough in <b>protein structure prediction</b>. It has predicted structures for <b>~200 million proteins</b>, freely available through UniProt and the AlphaFold DB.</p>`,
+      src: [s(57), s(58), s(62), s(63)] },
+    { id: "denovo", label: "De novo protein design", x: 87, y: 47, kind: "qual",
+      body: `<p>Generative models (e.g. <b>RFdiffusion</b>, Watson et al. 2022) combine structure prediction with diffusion to <b>design entirely new proteins</b> for a target. David Baker's Nobel-winning work. This substantially speeds up therapeutic discovery.</p>`,
+      src: [s(78), s(79), s(82), s(83)] },
+    { id: "apps", label: "DTU applications", x: 87, y: 61, kind: "qual",
+      body: `<ul><li><b>De novo binders neutralising snake-venom three-finger toxins</b>, which protected mice (Torres … Jenkins & Baker, Nature 2025)</li><li><b>pMHC binders</b> that guide T cells to kill cancer cells showing intracellular antigens (Johansen … Hadrup & Jenkins, Science 2025)</li><li>Also: migraine, bio-weapon defence, detergents, cheese maturation</li></ul>`,
+      src: [s(84), s(87), s(89), s(96), s(101)] },
+    { id: "ag", label: "AlphaGenome: reading DNA", x: 87, y: 75, kind: "qual",
+      body: `<p>Only ~2% of the 3-billion-letter genome codes for proteins. The rest controls <b>when and where genes are active</b> and is hard to interpret experimentally. <b>AlphaGenome</b> predicts gene expression from DNA, interprets disease mutations and finds regulatory elements. "If AlphaFold solves protein physics, AlphaGenome helps decode biological operating systems."</p>`,
+      src: [s(104), s(105)] },
+    { id: "eth", label: "Ethics & the future", x: 87, y: 89, kind: "qual",
+      body: `<p><b>Challenges:</b> AI-designed pathogens (dual use), data privacy, bias in medical AI, accessibility.</p><p><b>Next 10 years:</b> AI-designed drugs, personalised medicine, digital cell twins, autonomous labs, perhaps quantum computing.</p>`,
+      src: [s(107), s(112), s(115)] },
+  ],
+  edges: [
+    ["core", "big"], ["core", "aiml"], ["core", "nn"], ["core", "fold"],
+    ["big", "omics"], ["omics", "multi"], ["multi", "hard"], ["hard", "bias"], ["bias", "db"],
+    ["aiml", "para"], ["para", "train"], ["train", "split"], ["split", "over"], ["over", "trad"],
+    ["nn", "cnn"], ["cnn", "attn"], ["attn", "tl"], ["tl", "dd"], ["dd", "why"],
+    ["fold", "af"], ["af", "denovo"], ["denovo", "apps"], ["apps", "ag"], ["ag", "eth"],
+    ["attn", "af", "transformer"], ["dd", "denovo", "RFdiffusion"], ["db", "af"], ["hard", "over"]
+  ]
+});
+
+/* ---------- overfitting demo (Chebyshev least squares, seeded data) ---------- */
+(function () {
+  let seed = 7; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  const f = x => Math.sin(Math.PI * x) * 0.9 + 0.3 * x;
+  const pts = Array.from({ length: 24 }, (_, i) => { const x = -0.97 + 1.94 * i / 23 + (rnd() - 0.5) * 0.04; return { x, y: f(x) + gauss() * 0.22 }; });
+  const train = pts.filter((_, i) => i % 2 === 0), test = pts.filter((_, i) => i % 2 === 1);
+  const cheb = (x, d) => { const T = [1, x]; for (let k = 2; k <= d; k++) T.push(2 * x * T[k-1] - T[k-2]); return T.slice(0, d + 1); };
+  function fit(d) {
+    const n = d + 1, A = Array.from({ length: n }, () => Array(n + 1).fill(0));
+    train.forEach(p => { const t = cheb(p.x, d); for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) A[i][j] += t[i] * t[j]; A[i][n] += t[i] * p.y; } });
+    for (let i = 0; i < n; i++) A[i][i] += 1e-10;
+    for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]];
+      for (let r = 0; r < n; r++) if (r !== c) { const k = A[r][c] / A[c][c]; for (let j = c; j <= n; j++) A[r][j] -= k * A[c][j]; } }
+    const w = A.map((row, i) => row[n] / row[i]);
+    return x => cheb(x, d).reduce((s, t, i) => s + t * w[i], 0);
+  }
+  const X = x => 30 + (x + 1) / 2 * 540, Y = y => 150 - y * 60;
+  const svg = document.getElementById("ofsvg"), mse = (g, set) => set.reduce((s, p) => s + (g(p.x) - p.y) ** 2, 0) / set.length;
+  function draw() {
+    const d = +document.getElementById("deg").value; document.getElementById("degv").textContent = d;
+    const g = fit(d), path = (h) => Array.from({ length: 241 }, (_, i) => { const x = -1 + 2 * i / 240; const y = Math.max(-2.3, Math.min(2.3, h(x))); return `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(y).toFixed(1)}`; }).join("");
+    svg.innerHTML = `<line class="axis" x1="30" y1="150" x2="570" y2="150"/><path class="truth" d="${path(f)}"/><path class="curve" d="${path(g)}"/>` +
+      train.map(p => `<circle class="tr" cx="${X(p.x)}" cy="${Y(p.y)}" r="5"/>`).join("") + test.map(p => `<circle class="te" cx="${X(p.x)}" cy="${Y(p.y)}" r="5"/>`).join("");
+    const a = mse(g, train), b = mse(g, test);
+    document.getElementById("trE").textContent = a.toFixed(3); document.getElementById("teE").textContent = b.toFixed(3);
+    document.getElementById("verd").textContent = d <= 2 ? "underfitting" : b > 2 * a + 0.05 && d >= 7 ? "overfitting" : "about right";
+  }
+  document.getElementById("deg").oninput = draw; draw();
+})();
+
+/* ---------- forward diffusion demo ---------- */
+(function () {
+  const N = 24, cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  let seed = 3; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const noise = Array.from({ length: N * N }, () => { let s = 0; for (let k = 0; k < 6; k++) s += rnd(); return (s - 3) / 0.7; });
+  // a small "protein-like" helix + sheet cartoon as the clean image
+  const img = Array.from({ length: N * N }, (_, i) => { const x = i % N, y = Math.floor(i / N);
+    const helix = Math.abs(y - (6 + 3 * Math.sin(x / 1.6))) < 1.3 && x > 2 && x < 21;
+    const sheet = (y === 14 || y === 17 || y === 20) && x > 4 && x < 19;
+    return helix || sheet ? 1 : -1; });
+  function draw() {
+    const t = +document.getElementById("noise").value / 100; document.getElementById("nv").textContent = Math.round(t * 100) + "%";
+    const im = ctx.createImageData(N, N);
+    img.forEach((v, i) => { const x = Math.sqrt(1 - t) * v + Math.sqrt(t) * noise[i]; const c = Math.max(0, Math.min(255, 128 + x * 90));
+      im.data[4*i] = c; im.data[4*i+1] = c * 0.85; im.data[4*i+2] = c * 0.8; im.data[4*i+3] = 255; });
+    ctx.putImageData(im, 0, 0);
+  }
+  document.getElementById("noise").oninput = draw; draw();
+})();
+
+Quiz.render(document.getElementById("quiz"), [
+  { type: "mc", q: "How are AI, machine learning and deep learning related?",
+    options: ["AI is a subset of ML; DL is separate from both fields", "ML is a subset of AI; DL is ML with deep networks", "DL is the overall umbrella field; AI and ML are its branches", "AI, ML and DL are simply three different names for one concept"],
+    answer: 1, why: "AI ⊃ ML ⊃ DL. Deep learning is ML with neural networks of three or more layers." },
+  { type: "mc", q: "Sorting a box of photos into groups without knowing any labels is an example of…",
+    options: ["Reinforcement learning", "Supervised learning", "Transfer learning", "Unsupervised learning"],
+    answer: 3, why: "No labels means unsupervised. Supervised = a teacher gives questions and answers. Reinforcement = rewards, like training a dog." },
+  { type: "mc", q: "Why is data split into training, validation and test sets?",
+    options: ["Train measures generalisation, validation fits parameters, test tunes settings", "All three are merged to maximise the training data", "Train fits parameters, validation tunes settings, test measures generalisation", "Test data are reused for training to avoid waste"],
+    answer: 2, why: "Training fits the weights, validation tunes hyperparameters and picks the model, and the untouched test set gives an unbiased estimate on unseen data." },
+  { type: "mc", q: "A model performs very well on its training data but poorly on new experimental data. Most likely explanation?",
+    options: ["The training dataset was simply far too large", "The optimisation algorithm never started updating any weights", "The architecture has far too few trainable parameters", "It learned dataset-specific noise and spurious correlations: overfitting"],
+    answer: 3, why: "That is overfitting. Try degree 11 in the demo above." },
+  { type: "mc", q: "In transformers, what does the attention mechanism do?",
+    options: ["Weighs how much each input position matters for every other", "Spreads the computation evenly across all tasks the network performs", "Focuses only on visual aspects such as colours and shapes", "Amplifies noise in the input to test the model's robustness"],
+    answer: 0, why: "Attention dynamically weighs different parts of the input, which lets transformers relate distant positions in a protein sequence." },
+  { type: "mc", q: "How does a denoising diffusion model work?",
+    options: ["Removes audio noise by amplifying only the desired frequency bands", "Trains only on perfectly noise-free data to stay completely clean", "Diffuses molecules through a membrane to measure their protein sizes", "Learns to reverse a step-by-step noising process to generate data"],
+    answer: 3, why: "Noise is added stepwise, and the network learns to undo it so it can generate from pure noise. RFdiffusion applies this to protein structures." },
+  { type: "mc", q: "What is the main advantage of transfer learning in protein prediction?",
+    options: ["It always requires much more labelled training data than before", "Faster and often more accurate training from a pre-trained model", "It guarantees the model is trained from scratch each time", "It removes all overfitting completely by always using bigger models"],
+    answer: 1, why: "Start from a pre-trained model and fine-tune it, which is ideal when task-specific labels are scarce." },
+  { type: "mc", q: "Which resource would you use to retrieve experimentally determined protein structures for AI modelling?",
+    options: ["The GenBank sequence archive", "The NCBI Taxonomy database", "The Protein Data Bank", "The BLAST search tool"],
+    answer: 2, why: "PDB stores 3D structures. GenBank stores sequences, NCBI Taxonomy classifies organisms, and BLAST is a search tool." },
+  { type: "recall", q: "Why was protein structure prediction historically so hard, and what does AlphaFold's success suggest?",
+    answer: "<p>Folding depends on <b>complex non-local atomic interactions</b> in a <b>vast conformational search space</b>. AlphaFold shows that <b>statistical learning from large structural datasets can capture implicit physical constraints</b>. It does not mean physics or experiments are obsolete.</p>" },
+  { type: "recall", q: "Name the five reasons biology is hard for AI.",
+    answer: "<p>Noisy data, few labels, expensive experiments, high dimensionality, physics constraints (slide p.44).</p>" },
+  { type: "recall", q: "What is the pitfall of training on protein databases biased towards well-studied proteins?",
+    answer: "<p>The model may <b>not recognise or predict less common proteins</b> well: it learns the bias of the database, not biology in general.</p>" },
+  { type: "recall", q: "Which proteomics data type typically needs AI and big-data methods, and why are big data crucial for protein–protein interactions?",
+    answer: "<p><b>Mass-spectrometry data</b>. For PPIs, the <b>number of potential interactions is huge and complex</b>, so only large-scale data and computation can map them.</p>" },
+], { id: "week6" });
+</script>
+</body>
+</html>

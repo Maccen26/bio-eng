@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 · Physics of Life</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+<nav class="crumbs"><a href="../reference/course-map.html">Course map</a><a href="../reference/formula-sheet.html#w1">Formula sheet</a><a href="../audio/week-1-physics-of-life.md">Audio guide</a><a href="0002-week-2-dna-and-information.html">Next: Week 2 →</a></nav>
+
+<p class="kicker">27020 Bioengineering · Week 1 · Lesson 0001</p>
+<h1>The physical principles of life</h1>
+<p class="lede">Living things are soft, wet machines that run on a few physical laws. This week's exam questions are about which laws they are and about doing quick estimates with them.</p>
+
+<div class="win"><strong>Your win from this lesson</strong>Answer any BIO1 exam question in two sentences, and do the five calculations you'll be tested on (diffusion, osmotic pressure, laminar flow, capillarity, charge separation) to one significant figure.</div>
+
+<h2>1 · The map</h2>
+<p><b>Pass 1 (explore):</b> click every box, centre first, then outwards. <b>Pass 2 (today or tomorrow):</b> tick <i>Recall mode</i>, click a box, <i>say the answer out loud</i>, then reveal and grade yourself. Retrieving from memory is what builds long-term retention. Re-reading only feels like it does.</p>
+<div class="legend"><span class="l-core">central idea</span><span class="l-quant">calculate (in the exercises)</span><span class="l-qual">explain (qualitative)</span></div>
+<div id="map"></div>
+
+<h2>2 · Play with the numbers</h2>
+<p>For each widget, guess the order of magnitude before you move the slider. The exam expects estimates to one or two significant figures (<a href="../course_material/knowlede_from_course/week_1/Exercises_BIO1_Autumn2026.pdf" target="_blank">exercise sheet</a>).</p>
+<div id="widgets"></div>
+
+<h2>3 · Retrieval check</h2>
+<p>No notes. Answer from memory, check, and read why. If you miss one, go back to that box in the map.</p>
+<div id="quiz"></div>
+
+<h2>4 · Go deeper</h2>
+<div class="callout"><b>Primary source:</b> <a href="../course_material/knowlede_from_course/week_1/BIO1_with_comments%20-%20Copy.pdf#page=33" target="_blank">BIO1 lecture slides with speaker notes</a>. Read the red-titled slides (p.33–53 and p.62–69) and the "Key message" under each one. Then redo <a href="../course_material/knowlede_from_course/week_1/Exercises_BIO1_Autumn2026.pdf" target="_blank">the exercises</a> without looking at <code>week_1.ipynb</code>.</div>
+<div class="ask"><b>Ask your teacher.</b> If anything here is unclear (why ⟨x²⟩ and not ⟨x⟩, where the 32 in the flow formula comes from, why the capacitor energy has a ½), ask Claude. Follow-up questions are part of the lesson.</div>
+<p><b>Spacing plan:</b> recall-mode pass of the map in 2 days, the quiz again in a week, and the <a href="../audio/week-1-physics-of-life.md">audio drill</a> on a walk in between.</p>
+<div class="next">
+  <a href="../reference/course-map.html"><b>Overview</b>Course map</a>
+  <a href="../audio/week-1-physics-of-life.md"><b>Audio</b>Week 1 talk-it-through guide</a>
+  <a href="0002-week-2-dna-and-information.html"><b>Next lesson</b>Week 2 · DNA & information</a>
+</div>
+</main>
+
+<script src="../assets/concept-map.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/quiz.js"></script>
+<script>
+const PDF = "../course_material/knowlede_from_course/week_1/BIO1_with_comments%20-%20Copy.pdf";
+const EX = "../course_material/knowlede_from_course/week_1/Exercises_BIO1_Autumn2026.pdf";
+const s = p => [`BIO1 slides p.${p}`, `${PDF}#page=${p}`];
+const ex = q => [`Exercise ${q}`, EX];
+
+ConceptMap.render(document.getElementById("map"), {
+  id: "week1", height: 640,
+  nodes: [
+    { id: "life", label: "Life = a steady state far from equilibrium", x: 50, y: 7, kind: "core",
+      body: `<p>Living systems keep a <b>steady state far from thermodynamic equilibrium</b>. Matter and energy flow through them all the time (metabolism). Equilibrium means no net flux, which for a cell means death.</p><p>They <i>seem</i> to break the 2nd law, but the local drop in entropy is paid for by a larger increase somewhere else. Everything else this week follows from this: life needs energy, it needs transport, and it is constrained by physics.</p>`,
+      src: [s(34), s(53)] },
+    { id: "def", label: "Defining life (and viruses)", x: 14, y: 21, kind: "qual",
+      body: `<p>There is no universally accepted definition. NASA's working definition: <i>"a self-sustaining chemical system capable of Darwinian evolution."</i></p><p>Characteristics everyone agrees on: out of equilibrium (metabolism), local entropy decrease, <b>evolution</b>, and <b>cellular organisation</b> (inside vs. outside).</p><p><b>Viruses</b> are borderline. They evolve, but they have no metabolism of their own and cannot reproduce outside a host cell, so they are not self-sustaining.</p>`,
+      src: [s(33), s(34)] },
+    { id: "req", label: "Requirements for life as we know it", x: 14, y: 35, kind: "qual",
+      body: `<p>Strictly needed: <b>liquid water</b>, <b>an energy source</b>, and <b>temperatures compatible with biomolecules</b>.</p><p>Probably helpful on Earth, but not strictly needed: a magnetic field and dense atmosphere (radiation shield), gas giants that deflect comets, and a large moon.</p><p>The "habitable zone" around a star is mostly defined by where liquid water can exist.</p>`,
+      src: [s(41), s(42)] },
+    { id: "water", label: "Why water is special", x: 14, y: 49, kind: "qual",
+      body: `<p>Water is <b>very polar</b> and forms strong <b>hydrogen bonds</b>. That makes it a good solvent for polar substances, gives it high <b>surface tension</b> (→ capillarity) and viscosity, and causes the <b>density anomaly</b> (ice floats, so lakes freeze from the top).</p><p>Ammonia and hydrogen sulfide have been discussed as alternative solvents.</p>`,
+      src: [s(43), s(67)] },
+    { id: "origin", label: "Origin of life & the RNA world", x: 14, y: 63, kind: "qual",
+      body: `<p>Life started almost <b>as soon as the crust had cooled</b> (traces in ~4.1-billion-year-old rocks). Becoming multicellular seems to have been the hard step.</p><p><b>Miller (1950s):</b> heat and "lightning" in a reducing H₂/CH₄/NH₃ + water atmosphere produced amino acids abiotically.</p><p><b>RNA world:</b> RNA both <b>stores information</b> and <b>catalyses reactions</b>, which solves the chicken-and-egg problem of DNA vs. protein. RNA is still central in all life today (mRNA, tRNA, and the ribosome's catalytic core is RNA).</p>`,
+      src: [s(48), s(50), s(51)] },
+    { id: "diss", label: "Dissipative structures & self-replication", x: 14, y: 77, kind: "qual",
+      body: `<p><b>Dissipative structures</b> (Prigogine) organise themselves and are maintained by dissipating energy, for example convection cells. Life creates <b>local order but increases the entropy of the universe overall</b>. Life may even be better than non-life at producing entropy, which would make its appearance a "thermodynamic imperative".</p><p><b>Self-replication</b> (Pross): error-prone autocatalytic systems competing for the same resources become more complex over time.</p>`,
+      src: [s(52), s(53)] },
+    { id: "planet", label: "Life has shaped the planet", x: 14, y: 91, kind: "qual",
+      body: `<ul><li><b>Oxygen</b> in the atmosphere (initially toxic to life)</li><li><b>Inorganic deposits</b>: coral reefs, chalk cliffs (carbon recycled by plate tectonics)</li><li><b>Organic carbon deposits</b>: petrol, coal</li><li><b>Albedo</b> changes through plant cover</li></ul><p>Life is found almost everywhere (hot springs, salt lakes, black smokers, under Antarctic ice, up to 50 km altitude) and is very resilient, for example tardigrades and <i>Deinococcus radiodurans</i>.</p>`,
+      src: [s(49), s(45), s(46)] },
+    { id: "energy", label: "Energy sources life can harvest", x: 50, y: 21, kind: "qual",
+      body: `<ul><li><b>Light</b> (photosynthesis), but not at the origin of life</li><li><b>Energy-rich inorganic compounds</b> (chemolithotrophy, e.g. pyrite FeS₂)</li><li><b>Energy-rich organic compounds</b> (chemoorganotrophy)</li><li>possibly <b>gradients</b> in chemistry and temperature (early organisms)</li></ul><p>Metabolism is the interplay of <b>anabolism</b> (building complex molecules, uses energy) and <b>catabolism</b> (breaking them down, releases energy).</p>`,
+      src: [s(35)] },
+    { id: "store", label: "How cells store energy", x: 50, y: 35, kind: "qual",
+      body: `<p>Three ways, on three time scales:</p><ul><li><b>Gradients</b> of ions (salt ions, protons) across membranes</li><li><b>Long-lived</b> energy-rich molecules: fat, starch</li><li><b>Short-lived</b> carriers: ATP, NADH</li></ul><p>The lipid bilayer is almost impermeable to ions, which is why a gradient can be held at all.</p>`,
+      src: [s(36), s(37)] },
+    { id: "atp", label: "ATP turnover ≈ your body mass per day", x: 35, y: 50, kind: "quant",
+      body: `<p><b>Stoichiometry:</b> 2000 kcal/day × 4.184 kJ/kcal ≈ 8400 kJ. About half goes into ATP: 4200 kJ ÷ 30 kJ/mol ≈ 140 mol × 507 g/mol ≈ <b>70 kg of ATP per day</b>.</p><p>The body only holds about 50 g at any moment, so each ATP is recycled (ADP + Pᵢ → ATP) roughly 1400 times a day.</p>`,
+      src: [ex("1a"), s(36)] },
+    { id: "cap", label: "Membrane = parallel-plate capacitor", x: 65, y: 50, kind: "quant",
+      body: `<p><code>C = ε₀ε<sub>r</sub>A/d</code>, <code>Q = CV</code>, <code>E = QV/2</code>.</p><p>For a 10 µm cell (d = 5 nm, ε<sub>r</sub> = 5, V = −70 mV): A = 4πr² ≈ 3.1×10⁻¹⁰ m², C ≈ 2.8 pF, Q ≈ 1.9×10⁻¹³ C ≈ <b>1.2×10⁶ excess charges</b>. That is only about <b>1 in 40 000</b> of the ~4.7×10¹⁰ K⁺ ions inside. E ≈ 6.8×10⁻¹⁵ J ≈ 10⁵ ATP.</p><p>Why store energy this way? It can be tapped very fast (nerve signals) and powers transport and ATP synthesis directly, with only a tiny charge imbalance.</p>`,
+      src: [s(37), ex("1b")] },
+    { id: "osm", label: "Osmotic pressure Π = cRT", x: 35, y: 66, kind: "quant",
+      body: `<p>Osmotic pressure behaves like the pressure of an ideal gas: <code>Π = c R T</code>, where <b>c is the concentration of dissolved particles</b>. Count ions: NaCl gives 2. Use c in mol/m³.</p><p>Saturated NaCl brine: ≈10.8 mol/L of ions → Π ≈ <b>2.7×10⁷ Pa ≈ 270 bar</b>. Organisms in the Dead Sea survive by accumulating compatible solutes (or salt) inside to balance it.</p><p><b>Turgor pressure</b> is the osmotic pressure that pushes a plant cell's contents against its cell wall, which keeps the plant rigid.</p>`,
+      src: [s(47), ex(3)] },
+    { id: "cons", label: "Physical constraints on life", x: 86, y: 21, kind: "qual",
+      body: `<p>The most basic constraints:</p><ul><li><b>gravity</b> (force scales with l³)</li><li><b>diffusion</b> of substances or heat (time scales with x²)</li><li>limited energy supply and density of chemical fuel</li><li>fluid transport through <b>capillarity</b> or <b>pressure-driven flow</b></li></ul><p>Together these limit body size, the height of trees and the size of cells. Behind biology's diversity are simple <b>scaling laws</b>, Y = Y₀M<sup>b</sup> (e.g. metabolic rate vs. body mass).</p>`,
+      src: [s(62), s(63), s(69)] },
+    { id: "diff", label: "Diffusion: ⟨x²⟩ = 2Dt", x: 86, y: 35, kind: "quant",
+      body: `<p>Fick: <code>j = −D ∂c/∂x</code>. Distance diffused: <code>√⟨x²⟩ = √(2Dt)</code>, so <code>t ≈ x²/(2D)</code>.</p><p>We use ⟨x²⟩ because ⟨x⟩ = 0: steps in every direction are equally likely.</p><p>With D = 10⁻⁹ m²/s: a 20 nm synaptic cleft takes ~10⁻⁷ s, a 100 µm cell ~5 s, and 1 m ~10⁸ s (≈16 years!). So diffusion works over short distances and fails over long ones, which is why nerves use action potentials and bodies use blood flow.</p>`,
+      src: [s(64), ex(2)] },
+    { id: "se", label: "Stokes–Einstein: D = k_BT / 6πηR", x: 86, y: 49, kind: "quant",
+      body: `<p><code>D = k<sub>B</sub>T / (6πηR)</code>: larger particles diffuse more slowly. A protein that is 10× larger than dopamine has a 10× smaller D, so it takes <b>10× longer</b> to cover the same distance.</p><p>Drag on a sphere: <code>F = 6πηRv</code>, power <code>P = Fv</code> (bonus question: should a bacterium swim?).</p>`,
+      src: [s(64), s(67)] },
+    { id: "turing", label: "Diffusion → patterns (Turing)", x: 86, y: 63, kind: "qual",
+      body: `<p>Normally diffusion <b>evens out</b> gradients. But coupled with <b>reactions</b> (activator and inhibitor) and <b>unequal diffusion coefficients</b>, it can create <b>stable patterns and oscillations</b>. Turing first proposed this. Such patterns can guide cell division and large-scale pattern formation (animal coats, colonies).</p>`,
+      src: [s(65)] },
+    { id: "cap2", label: "Capillarity: Jurin's law", x: 58, y: 81, kind: "quant",
+      body: `<p><code>h = 2γ cos θ / (ρ g r₀)</code>: water rises higher in <b>thinner</b> tubes with hydrophilic walls (θ ≈ 0).</p><p>To lift water 100 m: r₀ = 2·0.073/(1000·9.81·100) ≈ <b>0.15 µm</b>. Xylem is a few µm wide, so capillarity alone can't explain tall trees. Evaporation from the leaves (transpiration) pulls on the water column, helped by cohesion and root pressure.</p>`,
+      src: [s(66), ex(4)] },
+    { id: "flow", label: "Laminar, pressure-driven flow", x: 84, y: 81, kind: "quant",
+      body: `<p><b>Reynolds number</b> <code>Re = ρuL/η</code> = inertial / viscous forces. In biology Re is small, so flow is <b>laminar</b> and mixing happens mainly by diffusion.</p><p><b>Poiseuille:</b> <code>Q = π Δp d⁴ / (128 η l)</code>, so flow rate scales with <b>d⁴</b>. Average speed <code>v = Δp d² / (32 η l)</code>. A 5 µm capillary at 3000 Pa/cm gives ≈ 0.2 mm/s (measured 0.5 mm/s; blood isn't water and the vessels aren't rigid tubes).</p>`,
+      src: [s(67), s(68), ex(5)] },
+  ],
+  edges: [
+    ["life", "def"], ["life", "energy"], ["life", "cons"], ["def", "req"], ["req", "water"],
+    ["def", "origin"], ["origin", "diss"], ["diss", "planet"], ["life", "diss", "entropy"],
+    ["energy", "store"], ["store", "atp"], ["store", "cap", "gradients"], ["cap", "osm", "membrane"],
+    ["water", "osm"], ["cons", "diff"], ["diff", "se"], ["diff", "turing"], ["cons", "flow"],
+    ["water", "cap2", "surface tension"], ["cons", "cap2"], ["diff", "osm"]
+  ]
+});
+
+const W = document.getElementById("widgets");
+const kT = 4.1e-21, eta = 1e-3, human = t => t < 1 ? "" : t < 120 ? `≈ ${t.toFixed(0)} s` : t < 7200 ? `≈ ${(t/60).toFixed(0)} min` : t < 2*86400 ? `≈ ${(t/3600).toFixed(1)} h` : t < 3.15e7 ? `≈ ${(t/86400).toFixed(0)} days` : `≈ ${(t/3.15e7).toFixed(1)} years`;
+Widget.formula(W, {
+  title: "Diffusion: how long does it take?",
+  formula: "D = k<sub>B</sub>T / (6πηR) ;  t ≈ x² / (2D)",
+  inputs: [
+    { id: "x", label: "distance x", unit: "m", min: 1e-9, max: 1, value: 1e-4, log: true },
+    { id: "R", label: "particle radius R", unit: "m", min: 1e-10, max: 1e-6, value: 2.2e-10, log: true },
+  ],
+  compute: v => { const D = kT / (6 * Math.PI * eta * v.R), t = v.x ** 2 / (2 * D);
+    return [{ label: "D", value: D, unit: "m²/s" }, { label: "time t", value: t, unit: "s", note: human(t) }]; },
+  note: "R = 0.22 nm gives D ≈ 10⁻⁹ m²/s (dopamine). Try 20 nm (synapse), 100 µm (cell), 1 m (brain to leg). Then make R ten times larger."
+});
+Widget.formula(W, {
+  title: "Osmotic pressure",
+  formula: "Π = i · c · R · T   (c in mol/m³ = 1000 × mol/L)",
+  inputs: [
+    { id: "c", label: "salt concentration c", unit: "mol/L", min: 0.001, max: 6, value: 0.15, log: true },
+    { id: "i", label: "particles per formula unit i", unit: "", min: 1, max: 3, value: 2, step: 1 },
+    { id: "T", label: "temperature T", unit: "K", min: 273, max: 373, value: 298, step: 1 },
+  ],
+  compute: v => { const P = v.i * v.c * 1000 * 8.314 * v.T;
+    return [{ label: "Π", value: P, unit: "Pa" }, { label: "Π", value: P / 1e5, unit: "bar" }, { label: "equivalent water column", value: P / (1000 * 9.81), unit: "m" }]; },
+  note: "Physiological ~0.15 M NaCl gives ≈ 7 bar. Saturated brine (≈5.4 mol/L NaCl) gives ≈ 270 bar."
+});
+Widget.formula(W, {
+  title: "Capillary rise (Jurin's law)",
+  formula: "h = 2γ cos θ / (ρ g r₀)",
+  inputs: [
+    { id: "r", label: "capillary radius r₀", unit: "m", min: 1e-8, max: 1e-3, value: 1e-6, log: true },
+    { id: "th", label: "contact angle θ", unit: "°", min: 0, max: 89, value: 0, step: 1 },
+  ],
+  compute: v => [{ label: "height h", value: 2 * 0.073 * Math.cos(v.th * Math.PI / 180) / (1000 * 9.81 * v.r), unit: "m" }],
+  note: "Find the radius that gives 100 m (a redwood). Compare with xylem vessels a few µm wide."
+});
+Widget.formula(W, {
+  title: "Laminar flow in a tube (Poiseuille)",
+  formula: "v̄ = Δp d² / (32 η l) ;  Q = π Δp d⁴ / (128 η l) ;  Re = ρ v̄ d / η",
+  inputs: [
+    { id: "d", label: "diameter d", unit: "m", min: 1e-6, max: 3e-2, value: 5e-6, log: true },
+    { id: "g", label: "pressure gradient Δp/l", unit: "Pa/m", min: 10, max: 1e6, value: 3e5, log: true },
+  ],
+  compute: v => { const vb = v.g * v.d ** 2 / (32 * eta), Q = Math.PI * v.g * v.d ** 4 / (128 * eta);
+    return [{ label: "mean speed v̄", value: vb, unit: "m/s" }, { label: "flow rate Q", value: Q, unit: "m³/s" }, { label: "Reynolds number", value: 1000 * vb * v.d / eta, unit: "" }]; },
+  note: "3000 Pa/cm = 3×10⁵ Pa/m. Double d: v̄ goes ×4 but Q goes ×16."
+});
+Widget.formula(W, {
+  title: "The cell membrane as a capacitor",
+  formula: "C = ε₀ε<sub>r</sub>A/d ;  Q = CV ;  E = QV/2 ;  1 ATP ≈ 30 kJ/mol ÷ N<sub>A</sub>",
+  inputs: [
+    { id: "D", label: "cell diameter", unit: "m", min: 1e-6, max: 1e-4, value: 1e-5, log: true },
+    { id: "V", label: "membrane voltage |V|", unit: "V", min: 0.01, max: 0.2, value: 0.07 },
+    { id: "d", label: "membrane thickness d", unit: "m", min: 2e-9, max: 1e-8, value: 5e-9 },
+  ],
+  compute: v => { const A = 4 * Math.PI * (v.D / 2) ** 2, C = 8.85e-12 * 5 * A / v.d, Q = C * v.V, E = Q * v.V / 2;
+    const K = 150 * 6.02e23 * (4 / 3) * Math.PI * (v.D / 2) ** 3;   // 150 mM = 150 mol/m³
+    return [{ label: "C", value: C, unit: "F" }, { label: "excess charges Q/e", value: Q / 1.6e-19 },
+            { label: "fraction of K⁺ ions", value: Q / 1.6e-19 / K }, { label: "energy E", value: E, unit: "J" },
+            { label: "≈ ATP equivalents", value: E / (30e3 / 6.02e23) }]; },
+  note: "ε<sub>r</sub> = 5, [K⁺] = 150 mM, as in Exercise 1b."
+});
+
+Quiz.render(document.getElementById("quiz"), [
+  { type: "num", q: "A small molecule (D = 10⁻⁹ m²/s) diffuses across a 10 µm cell. Roughly how long does it take?", answer: 0.05, unit: "s", tol: 0.2,
+    why: "t ≈ x²/(2D) = (10⁻⁵)² / (2·10⁻⁹) = 0.05 s. Ten times the distance takes a hundred times as long." },
+  { type: "mc", q: "Which statement correctly distinguishes equilibrium from steady state?",
+    options: ["Equilibrium has constant fluxes; steady state has no net flux.", "Steady state has constant fluxes; equilibrium has no net flux.", "Both are identical states of minimal free energy, no flux.", "Steady state only exists in dead, closed, isolated chemical systems."],
+    answer: 1, why: "A living cell is a steady state: matter and energy flow through it constantly. At equilibrium nothing net happens, and for a cell that means death (slide p.34)." },
+  { type: "num", q: "Osmotic pressure of 0.3 M NaCl at 298 K, assuming an ideal solution?", answer: 1.49e6, unit: "Pa",
+    why: "Two ions per NaCl: c = 600 mol/m³ → Π = 600 · 8.314 · 298 ≈ 1.5×10⁶ Pa (15 bar). The usual mistake is forgetting the factor 2." },
+  { type: "mc", q: "In laminar pressure-driven flow through a tube, the volume flow rate Q scales with the diameter d as…",
+    options: ["Q scales with d to the first power", "Q scales with d to the second power", "Q scales with d to the third power", "Q scales with d to the fourth power"],
+    answer: 3, why: "Poiseuille: Q = πΔp d⁴/(128ηl). Halving a vessel's diameter cuts flow 16-fold at the same pressure, which is why narrowed arteries are so dangerous." },
+  { type: "num", q: "How high does water rise in a perfectly hydrophilic capillary of radius 10 µm? (γ = 0.073 N/m)", answer: 1.49, unit: "m",
+    why: "h = 2γ/(ρ g r₀) = 0.146 / (1000·9.81·10⁻⁵) ≈ 1.5 m. Height scales as 1/r₀." },
+  { type: "mc", q: "What is the strongest argument for the RNA-world hypothesis?",
+    options: ["RNA is more stable than DNA molecules", "RNA forms spontaneously in the Miller experiment", "RNA both stores information and catalyses reactions", "RNA was found inside meteorites from space"],
+    answer: 2, why: "RNA can do both key jobs of life, information storage and catalysis, which solves the DNA-vs-protein chicken-and-egg problem. RNA is actually less stable than DNA (slide p.51)." },
+  { type: "num", q: "You eat 2500 kcal/day and half of it goes into making ATP (30 kJ/mol, 507 g/mol). How many kg of ATP do you make per day?", answer: 88.4, unit: "kg",
+    why: "2500 · 4.184 / 2 = 5230 kJ → 174 mol → × 507 g/mol ≈ 88 kg. You only hold ~50 g at a time, so it is recycled constantly." },
+  { type: "num", q: "Reynolds number of a 1 µm bacterium swimming at 30 µm/s in water?", answer: 3e-5, unit: "", tol: 0.2,
+    why: "Re = ρuL/η = 1000 · 3×10⁻⁵ · 10⁻⁶ / 10⁻³ = 3×10⁻⁵. Viscosity dominates completely, so a bacterium can't coast at all." },
+  { type: "recall", q: "Why are viruses often <i>not</i> considered alive?",
+    answer: "<p>They have <b>no metabolism of their own</b> and <b>cannot reproduce without a host cell</b>, so they are not a <i>self-sustaining</i> chemical system. They do evolve, which is why they sit on the border of NASA's definition (slide p.33).</p>" },
+  { type: "recall", q: "Give three examples of how living organisms have created large-scale geological structures or changes.",
+    answer: "<p>The <b>oxygen rise</b> in the atmosphere, <b>carbonate deposits</b> (coral reefs, chalk cliffs), <b>organic carbon deposits</b> (coal, petrol), and <b>albedo</b> changes through plant cover (slide p.49).</p>" },
+  { type: "recall", q: "How can diffusion, which normally smooths things out, create patterns?",
+    answer: "<p>When diffusion is coupled to <b>reactions</b> (an activator and an inhibitor) with <b>different diffusion coefficients</b>, the uniform state becomes unstable and <b>stable patterns or oscillations</b> form. These are Turing patterns, and they can guide cell division and large-scale patterning (slide p.65).</p>" },
+], { id: "week1" });
+</script>
+</body>
+</html>
