@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "teach": {
+      "commit": "793bb190af8077b579b3d0e1b6dcfc5f41c21f6f",
+      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228",
+      "skillPath": "skills/productivity/teach/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
