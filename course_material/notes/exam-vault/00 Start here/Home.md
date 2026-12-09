@@ -29,7 +29,7 @@ tags: [index]
 - [[Exam calculation checklist]]: units, traps, sanity numbers
 
 ## Exam aids in the repo
-- Python library `src/` (`Constants`, `Converter`: SI prefixes, kcal↔kJ, time units, `concentration_to_bar` for Π = cRT).
+- **Python toolkit:** open `exam_toolkit.ipynb` (repo root): one runnable example per calculation, W1–W5. In any notebook: `from src import *`, then `find("keyword")` to search functions, `help(fn)` for the formula, `u.um`, `u.mM`… for units. Modules: `physics` (W1), `dna` (W2, Biopython: translate, ORFs, codons), `proteins` (W3), `evolution` (W4: mutation effect, Needleman–Wunsch), `microbio` (W5). Tested against the exercise answers (`uv run pytest -q`).
 - Solved exercises: `week_1.ipynb`, `week_2.ipynb`, `week_3.ipynb`, `week_5.ipynb`. ⚠️ Two known slips are flagged in [[Information content and cell sizes]] (W2 Q4a) and [[Exponential growth]] (W5 Q4).
 
 ## Course map (how the weeks connect)
