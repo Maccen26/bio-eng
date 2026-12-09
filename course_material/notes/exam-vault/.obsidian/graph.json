@@ -1,0 +1,13 @@
+{
+  "showTags": false,
+  "showOrphans": true,
+  "colorGroups": [
+    {"query": "path:\"W1 Physics of life\"", "color": {"a": 1, "rgb": 15105570}},
+    {"query": "path:\"W2 DNA and information\"", "color": {"a": 1, "rgb": 3447003}},
+    {"query": "path:\"W3 Proteins\"", "color": {"a": 1, "rgb": 10181046}},
+    {"query": "path:\"W4 Evolution\"", "color": {"a": 1, "rgb": 3066993}},
+    {"query": "path:\"W5 Microbiology\"", "color": {"a": 1, "rgb": 15844367}},
+    {"query": "path:\"W6 AI and big data\"", "color": {"a": 1, "rgb": 1752220}},
+    {"query": "path:\"00 Start here\"", "color": {"a": 1, "rgb": 16777215}}
+  ]
+}

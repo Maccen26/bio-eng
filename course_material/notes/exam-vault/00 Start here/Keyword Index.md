@@ -1,0 +1,867 @@
+---
+aliases: [Keywords, A-Z, Glossary, Search terms]
+tags: [index]
+---
+# Keyword index (A–Z)
+
+> Auto-built from every note's title and aliases. Use `Ctrl/Cmd+F` on this page, or jump by letter. The tag after each link is the week folder (W1–W6, 00 = hub notes).
+
+[[#0-9]] · [[#A]] · [[#B]] · [[#C]] · [[#D]] · [[#E]] · [[#F]] · [[#G]] · [[#H]] · [[#I]] · [[#J]] · [[#K]] · [[#L]] · [[#M]] · [[#N]] · [[#O]] · [[#P]] · [[#Q]] · [[#R]] · [[#S]] · [[#T]] · [[#U]] · [[#V]] · [[#W]] · [[#X]] · [[#Y]] · [[#Z]]
+
+## 0-9
+- **16S rRNA** → [[Microbial diversity and rRNA]] `W5`
+
+## A
+- **Abiogenesis** → [[Origin of life and RNA world]] `W1`
+- **Acidic amino acids** → [[Amino acids]] `W3`
+- **Action potential** → [[Voltage-gated ion channels]] `W3`
+- **Activation energy** → [[Enzymes and energy landscapes]] `W3`
+- **Activator** → [[Gene regulation]] `W2`
+- **Adaptive laboratory evolution** → [[Adaptive laboratory evolution]] `W4`
+- **Adenosine triphosphate** → [[ATP turnover]] `W1`
+- **Adverse effects of microorganisms** → [[Microbes in the environment]] `W5`
+- **Aerobic respiration** → [[Microbial metabolism]] `W5`
+- **Affinity maturation** → [[Antibodies and nanobodies]] `W3`
+- **Aggregation** → [[IDPs, misfolding and phase separation]] `W3`
+- **Agriculture** → [[Human impact, gene drives and de-extinction]] `W4`
+- **AI** → [[Machine learning basics]] `W6`
+- **AI and big data** → [[W6 Overview]] `W6`
+- **AI ethics** → [[AlphaFold and structure prediction]] `W6`
+- **AI exam questions** → [[W6 official exam questions]] `W6`
+- **AI quiz answers** → [[W6 official exam questions]] `W6`
+- **AI vs ML vs DL** → [[Machine learning basics]] `W6`
+- **ALE** → [[Adaptive laboratory evolution]] `W4`
+- **Algae** → [[Microorganisms and prokaryotes]] `W5`
+- **Alignment** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Aliphatic** → [[Amino acids]] `W3`
+- **Alkylating agents** → [[Mutagens]] `W4`
+- **All formulas** → [[Formula Index]] `00`
+- **Allele** → [[Mechanisms of evolution]] `W4`
+- **Alleles** → [[Mechanisms of evolution]] `W4`
+- **Allometry** → [[Physical constraints and transport]] `W1`
+- **Allosteric regulation** → [[Allostery]] `W3`
+- **Allostery** → [[Allostery]] `W3`
+- **Alpha helix** → [[Protein structure levels]] `W3`
+- **AlphaFold** → [[AlphaFold and structure prediction]] `W6`
+- **AlphaFold and structure prediction** → [[AlphaFold and structure prediction]] `W6`
+- **AlphaFold DB** → [[Proteomics and databases]] `W6`
+- **AlphaGenome** → [[AlphaFold and structure prediction]] `W6`
+- **Alternative genetic code** → [[Genetic code and codon table]] `W2`
+- **Alternative proteins** → [[Self-assembly and protein materials]] `W3`
+- **Alzheimer's** → [[IDPs, misfolding and phase separation]] `W3`
+- **Amber codon** → [[Protein production]] `W3`
+- **Amino acid** → [[Amino acids]] `W3`
+- **Amino acid classes** → [[Amino acids]] `W3`
+- **Amino acids** → [[Amino acids]] `W3`
+- **AMR** → [[Antibiotic resistance]] `W5`
+- **Amyloid** → [[IDPs, misfolding and phase separation]] `W3`
+- **Amyloid fibrils** → [[IDPs, misfolding and phase separation]] `W3`
+- **Amyloid materials** → [[Self-assembly and protein materials]] `W3`
+- **Anabolism** → [[Energy in living systems]] `W1`
+- **Anaerobic respiration** → [[Microbial metabolism]] `W5`
+- **Anchor numbers** → [[Exam calculation checklist]] `00`
+- **Anfinsen** → [[Protein folding]] `W3`
+- **Anthropic principle** → [[Requirements for life and water]] `W1`
+- **Antibiotic** → [[Antibiotic resistance]] `W5`
+- **Antibiotic discovery** → [[Antibiotic resistance]] `W5`
+- **Antibiotic resistance** → [[Antibiotic resistance]] `W5`
+- **Antibiotics** → [[Antibiotic resistance]] `W5`
+- **Antibodies** → [[Antibodies and nanobodies]] `W3`
+- **Antibodies and nanobodies** → [[Antibodies and nanobodies]] `W3`
+- **Antibody** → [[Antibodies and nanobodies]] `W3`
+- **Antimicrobial resistance** → [[Antibiotic resistance]] `W5`
+- **Antimicrobial surfaces** → [[Biofilms]] `W5`
+- **Antiparallel** → [[DNA structure and compaction]] `W2`
+- **antiSMASH** → [[Antibiotic resistance]] `W5`
+- **Antivenom** → [[Antibodies and nanobodies]] `W3`
+- **Archaea** → [[Microorganisms and prokaryotes]] `W5`
+- **Are viruses alive** → [[What is life]] `W1`
+- **Aromatic** → [[Amino acids]] `W3`
+- **Arrhenius** → [[Enzymes and energy landscapes]] `W3`
+- **Artificial intelligence in biology** → [[W6 Overview]] `W6`
+- **Artificial selection** → [[Mechanisms of evolution]] `W4`
+- **ATP** → [[ATP turnover]] `W1`
+- **ATP per day** → [[ATP turnover]] `W1`
+- **ATP stoichiometry** → [[ATP turnover]] `W1`
+- **ATP synthase** → [[Voltage-gated ion channels]] `W3`
+- **ATP turnover** → [[ATP turnover]] `W1`
+- **Attention** → [[Deep learning architectures]] `W6`
+- **Attention mechanism** → [[Deep learning architectures]] `W6`
+- **AUG** → [[Genetic code and codon table]] `W2`
+- **Autotroph** → [[Microbial metabolism]] `W5`
+- **Avogadro** → [[Constants]] `00`
+
+## B
+- **Bacteria** → [[Microorganisms and prokaryotes]] `W5`
+- **Bacteria Archaea Eukarya** → [[LUCA and the tree of life]] `W4`
+- **Bacterial evolution** → [[Microbial evolution and heterogeneity]] `W5`
+- **Bacterial growth** → [[Exponential growth]] `W5`
+- **Bacteriophage** → [[Viruses]] `W4`
+- **Baltimore classification** → [[Viruses]] `W4`
+- **Base pairing** → [[DNA structure and compaction]] `W2`
+- **Basic amino acids** → [[Amino acids]] `W3`
+- **Bet-hedging** → [[Microbial evolution and heterogeneity]] `W5`
+- **Beta sheet** → [[Protein structure levels]] `W3`
+- **BGC** → [[Antibiotic resistance]] `W5`
+- **Big data** → [[Big data in biology]] `W6`
+- **Big data in biology** → [[Big data in biology]] `W6`
+- **Binary fission** → [[Exponential growth]] `W5`
+- **Bio-concrete** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **BIO1** → [[W1 Overview]] `W1`
+- **BIO2** → [[W2 Overview]] `W2`
+- **BIO3** → [[W3 Overview]] `W3`
+- **BIO4** → [[W4 Overview]] `W4`
+- **BIO5** → [[W5 Overview]] `W5`
+- **BIO6** → [[W6 Overview]] `W6`
+- **Bioconcrete** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Biocontrol** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Biodiversity** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Biodiversity leakage** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Biodiversity numbers** → [[LUCA and the tree of life]] `W4`
+- **Bioengineering exam vault** → [[Home]] `00`
+- **Biofilm** → [[Biofilms]] `W5`
+- **Biofilm control** → [[Biofilms]] `W5`
+- **Biofilms** → [[Biofilms]] `W5`
+- **Biofouling** → [[Biofilms]] `W5`
+- **Biogas** → [[Microbial metabolism]] `W5`
+- **Biogeochemical cycles** → [[Microbes in the environment]] `W5`
+- **Biological databases** → [[Proteomics and databases]] `W6`
+- **Biological mutagens** → [[Mutagens]] `W4`
+- **Biological transistor** → [[Voltage-gated ion channels]] `W3`
+- **Biomass distribution** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Bioremediation** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Biosynthetic gene clusters** → [[Antibiotic resistance]] `W5`
+- **Biotechnological uses of microorganisms** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Bits** → [[Information content and cell sizes]] `W2`
+- **BLAST** → [[Proteomics and databases]] `W6`
+- **Blood flow** → [[Laminar flow]] `W1`
+- **Bohr effect** → [[Allostery]] `W3`
+- **Boltzmann** → [[Constants]] `00`
+- **Bottom-up** → [[Self-assembly and protein materials]] `W3`
+- **Breeding** → [[Mechanisms of evolution]] `W4`
+- **Brine** → [[Osmotic pressure and turgor]] `W1`
+- **Bytes** → [[Information content and cell sizes]] `W2`
+
+## C
+- **Calculation checklist** → [[Exam calculation checklist]] `00`
+- **Camelid antibodies** → [[Antibodies and nanobodies]] `W3`
+- **cAMP** → [[Gene regulation]] `W2`
+- **Capacitor** → [[Membrane as capacitor]] `W1`
+- **Capillarity** → [[Capillarity]] `W1`
+- **Capillary action** → [[Capillarity]] `W1`
+- **Capillary rise** → [[Capillarity]] `W1`
+- **CAR T cells** → [[AlphaFold and structure prediction]] `W6`
+- **Carbonic anhydrase** → [[Enzymes and energy landscapes]] `W3`
+- **Carcinogen** → [[Mutagens]] `W4`
+- **Carl Woese** → [[Microbial diversity and rRNA]] `W5`
+- **Cas9** → [[Genetic engineering and CRISPR]] `W2`
+- **Catabolism** → [[Energy in living systems]] `W1`
+- **Catalysis** → [[Enzymes and energy landscapes]] `W3`
+- **Catalyst amount** → [[Enzymes and energy landscapes]] `W3`
+- **Cell factories** → [[Genetic engineering and CRISPR]] `W2`
+- **Cell factories** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Cell factory** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Central dogma** → [[Central dogma]] `W2`
+- **Chain termination** → [[PCR and sequencing]] `W2`
+- **Chance ORF** → [[Open reading frames]] `W2`
+- **Characteristics of life** → [[What is life]] `W1`
+- **Chargaff** → [[DNA structure and compaction]] `W2`
+- **Charge separation** → [[Membrane as capacitor]] `W1`
+- **Chemical mutagens** → [[Mutagens]] `W4`
+- **Chemical synthesis** → [[Protein production]] `W3`
+- **Chemolithotrophy** → [[Energy in living systems]] `W1`
+- **Chemoorganotrophy** → [[Energy in living systems]] `W1`
+- **Chemostat** → [[Adaptive laboratory evolution]] `W4`
+- **Chromatin** → [[DNA structure and compaction]] `W2`
+- **Cloning** → [[Genetic engineering and CRISPR]] `W2`
+- **CNN** → [[Deep learning architectures]] `W6`
+- **Coccolithophores** → [[Microbes in the environment]] `W5`
+- **Codon** → [[Genetic code and codon table]] `W2`
+- **Codon bias** → [[Genetic code and codon table]] `W2`
+- **Codon table** → [[Genetic code and codon table]] `W2`
+- **Combinatorial diversity** → [[Information content and cell sizes]] `W2`
+- **Combinatorics** → [[Sequence space and mutant libraries]] `W3`
+- **Common descent** → [[LUCA and the tree of life]] `W4`
+- **Common mistakes** → [[Exam calculation checklist]] `00`
+- **Compendium** → [[Formula Index]] `00`
+- **Computational enzyme design** → [[Directed evolution and protein display]] `W3`
+- **Conditions for evolution** → [[Mechanisms of evolution]] `W4`
+- **Conjugation** → [[Microbial evolution and heterogeneity]] `W5`
+- **Constants** → [[Constants]] `00`
+- **Constraints on life** → [[Physical constraints and transport]] `W1`
+- **Convergent evolution** → [[LUCA and the tree of life]] `W4`
+- **Convolutional layers** → [[Deep learning architectures]] `W6`
+- **Convolutional neural network** → [[Deep learning architectures]] `W6`
+- **Cooperativity** → [[Allostery]] `W3`
+- **Copy number** → [[Information content and cell sizes]] `W2`
+- **Corrosion** → [[Microbes in the environment]] `W5`
+- **CRISPR** → [[Genetic engineering and CRISPR]] `W2`
+- **CRISPR-Cas** → [[Genetic engineering and CRISPR]] `W2`
+- **Crossing over** → [[Sources of genetic variation]] `W4`
+- **CRP** → [[Gene regulation]] `W2`
+- **Cultured meat** → [[Self-assembly and protein materials]] `W3`
+
+## D
+- **Dallinger** → [[Adaptive laboratory evolution]] `W4`
+- **Darwin's finches** → [[Mechanisms of evolution]] `W4`
+- **Data density** → [[Information content and cell sizes]] `W2`
+- **Dataset bias** → [[Big data in biology]] `W6`
+- **David Baker** → [[AlphaFold and structure prediction]] `W6`
+- **De novo protein design** → [[AlphaFold and structure prediction]] `W6`
+- **De-extinction** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Dead Sea** → [[Osmotic pressure and turgor]] `W1`
+- **Deamination** → [[Mutagens]] `W4`
+- **Deep learning** → [[Machine learning basics]] `W6`
+- **Deep learning architectures** → [[Deep learning architectures]] `W6`
+- **Definition of life** → [[What is life]] `W1`
+- **Degenerate code** → [[Genetic code and codon table]] `W2`
+- **Deletion** → [[Mutations and their effects]] `W4`
+- **Denoising diffusion** → [[Deep learning architectures]] `W6`
+- **Diffusion** → [[Diffusion]] `W1`
+- **Diffusion distance** → [[Diffusion]] `W1`
+- **Diffusion model** → [[Deep learning architectures]] `W6`
+- **Diffusion time** → [[Diffusion]] `W1`
+- **Directed evolution** → [[Directed evolution and protein display]] `W3`
+- **Directed evolution and protein display** → [[Directed evolution and protein display]] `W3`
+- **Display technologies** → [[Directed evolution and protein display]] `W3`
+- **Dissipative structure** → [[Dissipative structures]] `W1`
+- **Dissipative structures** → [[Dissipative structures]] `W1`
+- **DL** → [[Machine learning basics]] `W6`
+- **DNA amplification** → [[PCR and sequencing]] `W2`
+- **DNA and information** → [[W2 Overview]] `W2`
+- **DNA as storage medium** → [[Genetic engineering and CRISPR]] `W2`
+- **DNA compaction** → [[DNA structure and compaction]] `W2`
+- **DNA data storage** → [[Genetic engineering and CRISPR]] `W2`
+- **DNA methylation** → [[Gene regulation]] `W2`
+- **DNA origami** → [[DNA structure and compaction]] `W2`
+- **DNA replication** → [[DNA structure and compaction]] `W2`
+- **DNA structure** → [[DNA structure and compaction]] `W2`
+- **DNA structure and compaction** → [[DNA structure and compaction]] `W2`
+- **DNA vs RNA** → [[Central dogma]] `W2`
+- **Dodo** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Dominant** → [[Mechanisms of evolution]] `W4`
+- **Domoic acid** → [[Microbes in the environment]] `W5`
+- **Double helix** → [[DNA structure and compaction]] `W2`
+- **Double mutants** → [[Sequence space and mutant libraries]] `W3`
+- **Doublet code** → [[Genetic code and codon table]] `W2`
+- **Doubling time** → [[Exponential growth]] `W5`
+- **Drag force** → [[Diffusion]] `W1`
+- **Driving forces of folding** → [[Protein folding]] `W3`
+- **Dynamic programming** → [[Sequence alignment and phylogenetic trees]] `W4`
+
+## E
+- **E6V** → [[IDPs, misfolding and phase separation]] `W3`
+- **Ecology** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Ecosystem services** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Effect of nucleotide changes** → [[Mutations and their effects]] `W4`
+- **Effector** → [[Allostery]] `W3`
+- **Electron acceptor** → [[Microbial metabolism]] `W5`
+- **Electrostatic energy** → [[Membrane as capacitor]] `W1`
+- **Emiliania huxleyi** → [[Microbes in the environment]] `W5`
+- **Energy diagram** → [[Enzymes and energy landscapes]] `W3`
+- **Energy efficiency of life** → [[Energy in living systems]] `W1`
+- **Energy in living systems** → [[Energy in living systems]] `W1`
+- **Energy landscape** → [[Enzymes and energy landscapes]] `W3`
+- **Energy sources** → [[Energy in living systems]] `W1`
+- **Energy stoichiometry** → [[ATP turnover]] `W1`
+- **Energy storage** → [[Energy in living systems]] `W1`
+- **Energy stored in charge separation** → [[Membrane as capacitor]] `W1`
+- **Entropic elasticity** → [[Entropic elasticity]] `W3`
+- **Entropic spring** → [[Entropic elasticity]] `W3`
+- **Entropy and life** → [[Dissipative structures]] `W1`
+- **Enzyme** → [[Enzymes and energy landscapes]] `W3`
+- **Enzymes** → [[Enzymes and energy landscapes]] `W3`
+- **Enzymes and energy landscapes** → [[Enzymes and energy landscapes]] `W3`
+- **Epigenetic modifications** → [[Gene regulation]] `W2`
+- **Epigenetics** → [[Gene regulation]] `W2`
+- **Epitope** → [[Antibodies and nanobodies]] `W3`
+- **Equations** → [[Formula Index]] `00`
+- **Equilibrium vs steady state** → [[What is life]] `W1`
+- **Error rate** → [[Kinetic proofreading]] `W2`
+- **Euchromatin** → [[DNA structure and compaction]] `W2`
+- **Eukaryotes** → [[Microorganisms and prokaryotes]] `W5`
+- **Eutrophication** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Evolution** → [[W4 Overview]] `W4`
+- **Evolution and ecology** → [[W4 Overview]] `W4`
+- **Evolution as technology** → [[Adaptive laboratory evolution]] `W4`
+- **Evolutionary distance** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Exam calculation checklist** → [[Exam calculation checklist]] `00`
+- **Exam Question Index** → [[Exam Question Index]] `00`
+- **Exam questions** → [[Exam Question Index]] `00`
+- **Exam strategy** → [[Exam calculation checklist]] `00`
+- **Exons** → [[Gene regulation]] `W2`
+- **Exponential amplification** → [[PCR and sequencing]] `W2`
+- **Exponential growth** → [[Exponential growth]] `W5`
+- **Extracellular matrix** → [[Biofilms]] `W5`
+- **Extremophiles** → [[Requirements for life and water]] `W1`
+
+## F
+- **Fecal microbiome transplant** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Fermentation** → [[Microbial metabolism]] `W5`
+- **Fick's law** → [[Diffusion]] `W1`
+- **Fine-tuning** → [[Deep learning architectures]] `W6`
+- **Fitness** → [[Mechanisms of evolution]] `W4`
+- **Fitness landscape** → [[Adaptive laboratory evolution]] `W4`
+- **Flow rate** → [[Laminar flow]] `W1`
+- **FMT** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Folding** → [[Protein folding]] `W3`
+- **Folding entropy** → [[Protein folding]] `W3`
+- **Folding funnel** → [[Protein folding]] `W3`
+- **Folding problem** → [[Protein folding]] `W3`
+- **Food proteins** → [[Self-assembly and protein materials]] `W3`
+- **Food spoilage** → [[Microbes in the environment]] `W5`
+- **Formula Index** → [[Formula Index]] `00`
+- **Formula sheet** → [[Formula Index]] `00`
+- **Formulas** → [[Formula Index]] `00`
+- **Frameshift** → [[Mutations and their effects]] `W4`
+- **Frances Arnold** → [[Directed evolution and protein display]] `W3`
+- **Freely jointed chain** → [[Entropic elasticity]] `W3`
+- **Functional groups** → [[Amino acids]] `W3`
+- **Fungi** → [[Microorganisms and prokaryotes]] `W5`
+
+## G
+- **Gain of function** → [[Viruses]] `W4`
+- **Gain-of-function research** → [[Viruses]] `W4`
+- **Gap penalty** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Gas constant** → [[Constants]] `00`
+- **GenBank** → [[Proteomics and databases]] `W6`
+- **Gene drive** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Gene drives** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Gene duplication** → [[Sources of genetic variation]] `W4`
+- **Gene editing** → [[Genetic engineering and CRISPR]] `W2`
+- **Gene expression** → [[Gene regulation]] `W2`
+- **Gene expression changes** → [[Sources of genetic variation]] `W4`
+- **Gene pool** → [[Mechanisms of evolution]] `W4`
+- **Gene regulation** → [[Gene regulation]] `W2`
+- **Gene transfer agents** → [[Microbial evolution and heterogeneity]] `W5`
+- **Generation time** → [[Exponential growth]] `W5`
+- **Generative AI** → [[Deep learning architectures]] `W6`
+- **Genetic algorithms** → [[Adaptive laboratory evolution]] `W4`
+- **Genetic code** → [[Genetic code and codon table]] `W2`
+- **Genetic code and codon table** → [[Genetic code and codon table]] `W2`
+- **Genetic code expansion** → [[Protein production]] `W3`
+- **Genetic diversity** → [[Sources of genetic variation]] `W4`
+- **Genetic engineering and CRISPR** → [[Genetic engineering and CRISPR]] `W2`
+- **Genetic engineering vs breeding** → [[Mechanisms of evolution]] `W4`
+- **Genetic variation** → [[Sources of genetic variation]] `W4`
+- **Genome mining** → [[Antibiotic resistance]] `W5`
+- **Genome size** → [[Information content and cell sizes]] `W2`
+- **Genome-wide association study** → [[Sources of genetic variation]] `W4`
+- **Genomics** → [[Big data in biology]] `W6`
+- **Genotype** → [[Central dogma]] `W2`
+- **Genotype-phenotype link** → [[Directed evolution and protein display]] `W3`
+- **Geological structures** → [[Origin of life and RNA world]] `W1`
+- **Germline editing** → [[Genetic engineering and CRISPR]] `W2`
+- **Glacial rock flour** → [[Microbes in the environment]] `W5`
+- **GLP-1** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Glucose-sensitive insulin** → [[Allostery]] `W3`
+- **GMO** → [[Genetic engineering and CRISPR]] `W2`
+- **Golden rice** → [[Genetic engineering and CRISPR]] `W2`
+- **Goldilocks zone** → [[Requirements for life and water]] `W1`
+- **Gradients** → [[Microbial evolution and heterogeneity]] `W5`
+- **Gram stain** → [[Microorganisms and prokaryotes]] `W5`
+- **Great plate count anomaly** → [[Microbial diversity and rRNA]] `W5`
+- **Groups of microorganisms** → [[Microorganisms and prokaryotes]] `W5`
+- **Growth curve** → [[Exponential growth]] `W5`
+- **Growth rate** → [[Exponential growth]] `W5`
+- **GTP** → [[Kinetic proofreading]] `W2`
+- **GWAS** → [[Sources of genetic variation]] `W4`
+
+## H
+- **Haber-Bosch** → [[Enzymes and energy landscapes]] `W3`
+- **Haber–Bosch** → [[Enzymes and energy landscapes]] `W3`
+- **Habitable zone** → [[Requirements for life and water]] `W1`
+- **Hagen-Poiseuille** → [[Laminar flow]] `W1`
+- **He Jiankui** → [[Genetic engineering and CRISPR]] `W2`
+- **Hemoglobin** → [[Allostery]] `W3`
+- **Heterochromatin** → [[DNA structure and compaction]] `W2`
+- **Heterogeneity** → [[Microbial evolution and heterogeneity]] `W5`
+- **Heterotroph** → [[Microbial metabolism]] `W5`
+- **HGT** → [[Sources of genetic variation]] `W4`
+- **Histone acetylation** → [[Gene regulation]] `W2`
+- **Histones** → [[DNA structure and compaction]] `W2`
+- **HIV** → [[Viruses]] `W4`
+- **Home** → [[Home]] `00`
+- **Hopfield** → [[Kinetic proofreading]] `W2`
+- **Horizontal gene transfer** → [[Sources of genetic variation]] `W4`
+- **HP model** → [[Amino acids]] `W3`
+- **HP sequence** → [[Amino acids]] `W3`
+- **Human impact on biomass** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Human impact, gene drives and de-extinction** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Hydrophobic** → [[Amino acids]] `W3`
+- **Hydrophobic effect** → [[Protein folding]] `W3`
+- **Hyperparameters** → [[Machine learning basics]] `W6`
+- **Hypertonic** → [[Osmotic pressure and turgor]] `W1`
+- **Hypotonic** → [[Osmotic pressure and turgor]] `W1`
+
+## I
+- **IDP** → [[IDPs, misfolding and phase separation]] `W3`
+- **IDPs** → [[IDPs, misfolding and phase separation]] `W3`
+- **IDPs, misfolding and phase separation** → [[IDPs, misfolding and phase separation]] `W3`
+- **iGEM** → [[Genetic engineering and CRISPR]] `W2`
+- **IgG** → [[Antibodies and nanobodies]] `W3`
+- **Illumina** → [[PCR and sequencing]] `W2`
+- **Indel** → [[Mutations and their effects]] `W4`
+- **Index** → [[Home]] `00`
+- **Information content** → [[Information content and cell sizes]] `W2`
+- **Information content and cell sizes** → [[Information content and cell sizes]] `W2`
+- **Information flow** → [[Central dogma]] `W2`
+- **Information in biology** → [[W2 Overview]] `W2`
+- **Inoculation** → [[Exponential growth]] `W5`
+- **Inoculum** → [[Exponential growth]] `W5`
+- **Insertion** → [[Mutations and their effects]] `W4`
+- **Insulin** → [[Genetic engineering and CRISPR]] `W2`
+- **Intrinsically disordered proteins** → [[IDPs, misfolding and phase separation]] `W3`
+- **Introns** → [[Gene regulation]] `W2`
+- **Ion channel** → [[Voltage-gated ion channels]] `W3`
+- **Ion channels** → [[Voltage-gated ion channels]] `W3`
+- **Ionising radiation** → [[Mutagens]] `W4`
+- **Iron fertilization** → [[Microbes in the environment]] `W5`
+- **Isotonic** → [[Osmotic pressure and turgor]] `W1`
+
+## J
+- **Jurin** → [[Capillarity]] `W1`
+- **Jurin's law** → [[Capillarity]] `W1`
+
+## K
+- **kBT** → [[Constants]] `00`
+- **Kinetic proofreading** → [[Kinetic proofreading]] `W2`
+- **Kleiber** → [[Physical constraints and transport]] `W1`
+- **Koch's postulates** → [[Microbes in the environment]] `W5`
+- **Kuhn length** → [[Entropic elasticity]] `W3`
+
+## L
+- **Lac operon** → [[Gene regulation]] `W2`
+- **Laminar flow** → [[Laminar flow]] `W1`
+- **Last universal common ancestor** → [[LUCA and the tree of life]] `W4`
+- **LD50** → [[Antibodies and nanobodies]] `W3`
+- **LD₅₀** → [[Antibodies and nanobodies]] `W3`
+- **Lenski** → [[Adaptive laboratory evolution]] `W4`
+- **Levinthal paradox** → [[Protein folding]] `W3`
+- **Library size** → [[Sequence space and mutant libraries]] `W3`
+- **Life shaped the planet** → [[Origin of life and RNA world]] `W1`
+- **Ligase** → [[Genetic engineering and CRISPR]] `W2`
+- **Linear regression** → [[Machine learning basics]] `W6`
+- **Liquid-liquid phase separation** → [[IDPs, misfolding and phase separation]] `W3`
+- **LLPS** → [[IDPs, misfolding and phase separation]] `W3`
+- **log2** → [[Information content and cell sizes]] `W2`
+- **Long-term evolution experiment** → [[Adaptive laboratory evolution]] `W4`
+- **Low Reynolds number** → [[Laminar flow]] `W1`
+- **LTEE** → [[Adaptive laboratory evolution]] `W4`
+- **LUCA** → [[LUCA and the tree of life]] `W4`
+- **LUCA and the tree of life** → [[LUCA and the tree of life]] `W4`
+- **Luria-Delbrück** → [[Mechanisms of evolution]] `W4`
+- **Lysogenic cycle** → [[Viruses]] `W4`
+- **Lytic cycle** → [[Viruses]] `W4`
+- **Lytic vs lysogenic** → [[Viruses]] `W4`
+
+## M
+- **m/z** → [[Peptide mass and charge]] `W3`
+- **M06** → [[W6 Overview]] `W6`
+- **M06 example questions** → [[W6 official exam questions]] `W6`
+- **Machine learning** → [[Machine learning basics]] `W6`
+- **Machine learning basics** → [[Machine learning basics]] `W6`
+- **MAGs** → [[Microbial diversity and rRNA]] `W5`
+- **Malaria** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Mammoth** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Map of content** → [[Home]] `00`
+- **Marginal stability** → [[Protein folding]] `W3`
+- **Mass spectrometry** → [[Protein production]] `W3`
+- **Mass spectrometry calculation** → [[Peptide mass and charge]] `W3`
+- **Mass spectrometry data** → [[Proteomics and databases]] `W6`
+- **Mass to charge** → [[Peptide mass and charge]] `W3`
+- **Mean square displacement** → [[Diffusion]] `W1`
+- **Mechanisms of evolution** → [[Mechanisms of evolution]] `W4`
+- **Mega-plate** → [[Microbial evolution and heterogeneity]] `W5`
+- **Meiosis** → [[Sources of genetic variation]] `W4`
+- **Membrane as capacitor** → [[Membrane as capacitor]] `W1`
+- **Membrane potential** → [[Membrane as capacitor]] `W1`
+- **Membraneless organelles** → [[IDPs, misfolding and phase separation]] `W3`
+- **Metabolism** → [[Energy in living systems]] `W1`
+- **Metabolome** → [[Information content and cell sizes]] `W2`
+- **Metabolomics** → [[Microbial diversity and rRNA]] `W5`
+- **Metagenomics** → [[Microbial diversity and rRNA]] `W5`
+- **Metataxonomics** → [[Microbial diversity and rRNA]] `W5`
+- **Metatranscriptomics** → [[Microbial diversity and rRNA]] `W5`
+- **Methane** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Methanogenesis** → [[Microbial metabolism]] `W5`
+- **Methanogens** → [[Microbial metabolism]] `W5`
+- **Methanotrophs** → [[Microbial metabolism]] `W5`
+- **Microbes** → [[W5 Overview]] `W5`
+- **Microbes in technology** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Microbes in the environment** → [[Microbes in the environment]] `W5`
+- **Microbial abundance** → [[Microbial diversity and rRNA]] `W5`
+- **Microbial biodiversity** → [[Microbial diversity and rRNA]] `W5`
+- **Microbial diversity and rRNA** → [[Microbial diversity and rRNA]] `W5`
+- **Microbial energy** → [[Microbial metabolism]] `W5`
+- **Microbial evolution and heterogeneity** → [[Microbial evolution and heterogeneity]] `W5`
+- **Microbial function** → [[Microbial diversity and rRNA]] `W5`
+- **Microbial mats** → [[Biofilms]] `W5`
+- **Microbial metabolism** → [[Microbial metabolism]] `W5`
+- **Microbiology** → [[W5 Overview]] `W5`
+- **Microbiome** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Microfluidics** → [[Microbial evolution and heterogeneity]] `W5`
+- **Microorganisms** → [[Microorganisms and prokaryotes]] `W5`
+- **Microorganisms and prokaryotes** → [[Microorganisms and prokaryotes]] `W5`
+- **Miller experiment** → [[Origin of life and RNA world]] `W1`
+- **Misfolding** → [[IDPs, misfolding and phase separation]] `W3`
+- **Missense** → [[Mutations and their effects]] `W4`
+- **Missing heritability** → [[Sources of genetic variation]] `W4`
+- **ML** → [[Machine learning basics]] `W6`
+- **MOC** → [[Home]] `00`
+- **Molecular chronometer** → [[Microbial diversity and rRNA]] `W5`
+- **Molecular clock** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Molecular clock** → [[Microbial diversity and rRNA]] `W5`
+- **Molecular motor** → [[Voltage-gated ion channels]] `W3`
+- **Molecular weight** → [[Peptide mass and charge]] `W3`
+- **Molecules to concentration** → [[Information content and cell sizes]] `W2`
+- **Morphogen** → [[Sources of genetic variation]] `W4`
+- **mRNA** → [[Central dogma]] `W2`
+- **mRNA vaccine** → [[Central dogma]] `W2`
+- **MRSA** → [[Antibiotic resistance]] `W5`
+- **mu** → [[Exponential growth]] `W5`
+- **Multi-modal data** → [[Big data in biology]] `W6`
+- **Mutagen** → [[Mutagens]] `W4`
+- **Mutagens** → [[Mutagens]] `W4`
+- **Mutant library** → [[Sequence space and mutant libraries]] `W3`
+- **Mutation rate** → [[Microbial evolution and heterogeneity]] `W5`
+- **Mutations and their effects** → [[Mutations and their effects]] `W4`
+- **Mycoprotein** → [[Self-assembly and protein materials]] `W3`
+- **Myoglobin** → [[Allostery]] `W3`
+
+## N
+- **NADH** → [[Energy in living systems]] `W1`
+- **Nanobodies** → [[Antibodies and nanobodies]] `W3`
+- **Nanobody** → [[Antibodies and nanobodies]] `W3`
+- **Nanopore sequencing** → [[PCR and sequencing]] `W2`
+- **Natural selection** → [[Mechanisms of evolution]] `W4`
+- **NCBI Taxonomy** → [[Proteomics and databases]] `W6`
+- **Needleman-Wunsch** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Needleman–Wunsch** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Net charge** → [[Peptide mass and charge]] `W3`
+- **Neural network** → [[Deep learning architectures]] `W6`
+- **Neural networks** → [[Deep learning architectures]] `W6`
+- **Neurodegenerative disease** → [[IDPs, misfolding and phase separation]] `W3`
+- **New antibiotics** → [[Antibiotic resistance]] `W5`
+- **Niches** → [[Microorganisms and prokaryotes]] `W5`
+- **Nitrogen fertilizer** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Nitrogen fixation** → [[Enzymes and energy landscapes]] `W3`
+- **Nitrogenase** → [[Enzymes and energy landscapes]] `W3`
+- **Nonsense** → [[Mutations and their effects]] `W4`
+- **Nucleoid** → [[Microorganisms and prokaryotes]] `W5`
+- **Nucleotide** → [[DNA structure and compaction]] `W2`
+- **Number of encodings** → [[Genetic code and codon table]] `W2`
+- **Number of generations** → [[Exponential growth]] `W5`
+
+## O
+- **Objective function** → [[Machine learning basics]] `W6`
+- **Ocean acidification** → [[Microbes in the environment]] `W5`
+- **Ocean carbon capture** → [[Microbes in the environment]] `W5`
+- **Ocean CO2 capture** → [[Microbes in the environment]] `W5`
+- **Ocean fertilization** → [[Microbes in the environment]] `W5`
+- **Official exam questions** → [[Exam Question Index]] `00`
+- **Omics** → [[Big data in biology]] `W6`
+- **One-letter code** → [[Amino acids]] `W3`
+- **Open reading frames** → [[Open reading frames]] `W2`
+- **Operon** → [[Gene regulation]] `W2`
+- **ORF** → [[Open reading frames]] `W2`
+- **ORF probability** → [[Open reading frames]] `W2`
+- **ORFs** → [[Open reading frames]] `W2`
+- **Origin of life** → [[Origin of life and RNA world]] `W1`
+- **Origin of life and RNA world** → [[Origin of life and RNA world]] `W1`
+- **Osmosis** → [[Osmotic pressure and turgor]] `W1`
+- **Osmotic pressure** → [[Osmotic pressure and turgor]] `W1`
+- **Osmotic pressure and turgor** → [[Osmotic pressure and turgor]] `W1`
+- **Overfitting** → [[Machine learning basics]] `W6`
+
+## P
+- **Panning** → [[Directed evolution and protein display]] `W3`
+- **Parallel plate capacitor** → [[Membrane as capacitor]] `W1`
+- **Parkinson's** → [[IDPs, misfolding and phase separation]] `W3`
+- **Pattern formation** → [[Diffusion]] `W1`
+- **PCR** → [[PCR and sequencing]] `W2`
+- **PCR and sequencing** → [[PCR and sequencing]] `W2`
+- **PDB** → [[Proteomics and databases]] `W6`
+- **Peppered moth** → [[Mechanisms of evolution]] `W4`
+- **Peptide bond** → [[Protein structure levels]] `W3`
+- **Peptide charge** → [[Peptide mass and charge]] `W3`
+- **Peptide mass** → [[Peptide mass and charge]] `W3`
+- **Peptide mass and charge** → [[Peptide mass and charge]] `W3`
+- **Peptide molecular weight** → [[Peptide mass and charge]] `W3`
+- **Peptide sequence space** → [[Sequence space and mutant libraries]] `W3`
+- **Peptide synthesis yield** → [[Protein production]] `W3`
+- **Persistence length** → [[Entropic elasticity]] `W3`
+- **Persisters** → [[Microbial evolution and heterogeneity]] `W5`
+- **Personal genomics** → [[Big data in biology]] `W6`
+- **Phage** → [[Viruses]] `W4`
+- **Phage display** → [[Directed evolution and protein display]] `W3`
+- **Phage therapy** → [[Viruses]] `W4`
+- **Phenotype** → [[Central dogma]] `W2`
+- **Phosphodiester bond** → [[DNA structure and compaction]] `W2`
+- **Phototroph** → [[Microbial metabolism]] `W5`
+- **Phylogenetic marker** → [[Microbial diversity and rRNA]] `W5`
+- **Phylogenetic tree** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Phylogeny** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Physical constants** → [[Constants]] `00`
+- **Physical constraints** → [[Physical constraints and transport]] `W1`
+- **Physical constraints and transport** → [[Physical constraints and transport]] `W1`
+- **Physical principles of life** → [[W1 Overview]] `W1`
+- **Physics of life** → [[W1 Overview]] `W1`
+- **Plasmid** → [[Genetic engineering and CRISPR]] `W2`
+- **Plasmid** → [[Microorganisms and prokaryotes]] `W5`
+- **Plate count** → [[Microbial diversity and rRNA]] `W5`
+- **pMHC** → [[AlphaFold and structure prediction]] `W6`
+- **Point mutants** → [[Sequence space and mutant libraries]] `W3`
+- **Point mutation** → [[Mutations and their effects]] `W4`
+- **Point mutations** → [[Mutations and their effects]] `W4`
+- **Poiseuille** → [[Laminar flow]] `W1`
+- **Polar** → [[Amino acids]] `W3`
+- **Polyelectrolyte** → [[DNA structure and compaction]] `W2`
+- **Polymer stretching** → [[Entropic elasticity]] `W3`
+- **Polymerase chain reaction** → [[PCR and sequencing]] `W2`
+- **Possible exam questions** → [[Exam Question Index]] `00`
+- **Potassium channel** → [[Voltage-gated ion channels]] `W3`
+- **Power-to-X** → [[Microbial metabolism]] `W5`
+- **Pressure-driven flow** → [[Laminar flow]] `W1`
+- **Prigogine** → [[Dissipative structures]] `W1`
+- **Primary structure** → [[Protein structure levels]] `W3`
+- **Primer** → [[PCR and sequencing]] `W2`
+- **Prokaryotes** → [[Microorganisms and prokaryotes]] `W5`
+- **Prokaryotes vs eukaryotes** → [[Microorganisms and prokaryotes]] `W5`
+- **Promoter** → [[Gene regulation]] `W2`
+- **Proofreading** → [[Kinetic proofreading]] `W2`
+- **Pross** → [[Origin of life and RNA world]] `W1`
+- **PROTAC** → [[Protein production]] `W3`
+- **PROTACs** → [[Protein production]] `W3`
+- **Proteasome** → [[Protein production]] `W3`
+- **Protein Data Bank** → [[Proteomics and databases]] `W6`
+- **Protein databases** → [[Proteomics and databases]] `W6`
+- **Protein degradation** → [[Protein production]] `W3`
+- **Protein design** → [[AlphaFold and structure prediction]] `W6`
+- **Protein display** → [[Directed evolution and protein display]] `W3`
+- **Protein engineering** → [[Directed evolution and protein display]] `W3`
+- **Protein folding** → [[Protein folding]] `W3`
+- **Protein folding problem** → [[Protein folding]] `W3`
+- **Protein language model** → [[Deep learning architectures]] `W6`
+- **Protein materials** → [[Self-assembly and protein materials]] `W3`
+- **Protein production** → [[Protein production]] `W3`
+- **Protein solubility** → [[IDPs, misfolding and phase separation]] `W3`
+- **Protein structure** → [[Protein structure levels]] `W3`
+- **Protein structure levels** → [[Protein structure levels]] `W3`
+- **Protein structure prediction** → [[AlphaFold and structure prediction]] `W6`
+- **Protein synthesis** → [[Protein production]] `W3`
+- **Protein-protein interactions** → [[Big data in biology]] `W6`
+- **Proteins** → [[W3 Overview]] `W3`
+- **Proteome** → [[Information content and cell sizes]] `W2`
+- **Proteomics** → [[Protein production]] `W3`
+- **Proteomics and databases** → [[Proteomics and databases]] `W6`
+- **Protozoa** → [[Microorganisms and prokaryotes]] `W5`
+- **Pseudogene** → [[Sources of genetic variation]] `W4`
+- **Purine** → [[Mutations and their effects]] `W4`
+- **Pyrimidine** → [[Mutations and their effects]] `W4`
+- **Pyrimidine dimers** → [[Mutagens]] `W4`
+
+## Q
+- **Quaternary structure** → [[Protein structure levels]] `W3`
+- **Question index** → [[Exam Question Index]] `00`
+
+## R
+- **Radiation** → [[Mutagens]] `W4`
+- **Random forest** → [[Machine learning basics]] `W6`
+- **Random walk** → [[Diffusion]] `W1`
+- **Rate constant** → [[Enzymes and energy landscapes]] `W3`
+- **Rate-limiting step** → [[Enzymes and energy landscapes]] `W3`
+- **Rational design** → [[Directed evolution and protein display]] `W3`
+- **RdRp** → [[Viruses]] `W4`
+- **Reaction-diffusion** → [[Diffusion]] `W1`
+- **Reactive oxygen species** → [[Mutagens]] `W4`
+- **Reading frame** → [[Open reading frames]] `W2`
+- **Reading frames** → [[Open reading frames]] `W2`
+- **Recessive** → [[Mechanisms of evolution]] `W4`
+- **Recombinant DNA** → [[Genetic engineering and CRISPR]] `W2`
+- **Recombinant production** → [[Protein production]] `W3`
+- **Recombination** → [[Sources of genetic variation]] `W4`
+- **Redox chemistry** → [[Microbial metabolism]] `W5`
+- **Redundant code** → [[Genetic code and codon table]] `W2`
+- **Reinforcement learning** → [[Machine learning basics]] `W6`
+- **Repressor** → [[Gene regulation]] `W2`
+- **Requirements for life** → [[Requirements for life and water]] `W1`
+- **Requirements for life and water** → [[Requirements for life and water]] `W1`
+- **Resilience of life** → [[Requirements for life and water]] `W1`
+- **Resistance** → [[Antibiotic resistance]] `W5`
+- **Restriction enzymes** → [[Genetic engineering and CRISPR]] `W2`
+- **Retrovirus** → [[Viruses]] `W4`
+- **Reverse transcriptase** → [[Viruses]] `W4`
+- **Reynolds number** → [[Laminar flow]] `W1`
+- **RFdiffusion** → [[AlphaFold and structure prediction]] `W6`
+- **Ribosomal RNA** → [[LUCA and the tree of life]] `W4`
+- **Ribosome** → [[Central dogma]] `W2`
+- **Ribosomes needed** → [[Information content and cell sizes]] `W2`
+- **RNA** → [[Central dogma]] `W2`
+- **RNA world** → [[Origin of life and RNA world]] `W1`
+- **RNA-dependent RNA polymerase** → [[Viruses]] `W4`
+- **RNA-world hypothesis** → [[Origin of life and RNA world]] `W1`
+- **ROS** → [[Mutagens]] `W4`
+- **Rotary motor** → [[Voltage-gated ion channels]] `W3`
+- **rRNA** → [[Central dogma]] `W2`
+- **rRNA** → [[Microbial diversity and rRNA]] `W5`
+- **RT** → [[Constants]] `00`
+
+## S
+- **Sanger** → [[PCR and sequencing]] `W2`
+- **Sanity check** → [[Exam calculation checklist]] `00`
+- **Scaling laws** → [[Physical constraints and transport]] `W1`
+- **Scoring system** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Second law** → [[Dissipative structures]] `W1`
+- **Secondary structure** → [[Protein structure levels]] `W3`
+- **Selectable marker** → [[Genetic engineering and CRISPR]] `W2`
+- **Selective breeding** → [[Mechanisms of evolution]] `W4`
+- **Self-assembly** → [[Self-assembly and protein materials]] `W3`
+- **Self-assembly and protein materials** → [[Self-assembly and protein materials]] `W3`
+- **Self-healing concrete** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Self-organisation** → [[Dissipative structures]] `W1`
+- **Self-replication** → [[Origin of life and RNA world]] `W1`
+- **Sequence alignment** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Sequence alignment and phylogenetic trees** → [[Sequence alignment and phylogenetic trees]] `W4`
+- **Sequence space** → [[Information content and cell sizes]] `W2`
+- **Sequence space** → [[Sequence space and mutant libraries]] `W3`
+- **Sequence space and mutant libraries** → [[Sequence space and mutant libraries]] `W3`
+- **Sequencing** → [[PCR and sequencing]] `W2`
+- **Sequencing by synthesis** → [[PCR and sequencing]] `W2`
+- **Serial dilution** → [[Adaptive laboratory evolution]] `W4`
+- **SI prefixes** → [[Constants]] `00`
+- **Sickle cell** → [[IDPs, misfolding and phase separation]] `W3`
+- **Side chain** → [[Amino acids]] `W3`
+- **Silent mutation** → [[Mutations and their effects]] `W4`
+- **Single mutants** → [[Sequence space and mutant libraries]] `W3`
+- **Six reading frames** → [[Open reading frames]] `W2`
+- **Sixth mass extinction** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Size limits** → [[Physical constraints and transport]] `W1`
+- **Snakebite binders** → [[AlphaFold and structure prediction]] `W6`
+- **SNP** → [[Sources of genetic variation]] `W4`
+- **Sodium channel** → [[Voltage-gated ion channels]] `W3`
+- **Solid-phase peptide synthesis** → [[Protein production]] `W3`
+- **Somatic hypermutation** → [[Antibodies and nanobodies]] `W3`
+- **Sources of genetic variation** → [[Sources of genetic variation]] `W4`
+- **Speciation** → [[Mechanisms of evolution]] `W4`
+- **Specific growth rate** → [[Exponential growth]] `W5`
+- **Specificity** → [[Kinetic proofreading]] `W2`
+- **Spider silk** → [[Self-assembly and protein materials]] `W3`
+- **Splicing** → [[Gene regulation]] `W2`
+- **ssDNA vs dsDNA** → [[Entropic elasticity]] `W3`
+- **Start** → [[Home]] `00`
+- **Start codon** → [[Genetic code and codon table]] `W2`
+- **Steady state** → [[What is life]] `W1`
+- **Stewardship** → [[Antibiotic resistance]] `W5`
+- **Stokes-Einstein** → [[Diffusion]] `W1`
+- **Stokes–Einstein** → [[Diffusion]] `W1`
+- **Stop codon** → [[Genetic code and codon table]] `W2`
+- **Stop-loss** → [[Mutations and their effects]] `W4`
+- **Stretching force** → [[Entropic elasticity]] `W3`
+- **Stromatolites** → [[Biofilms]] `W5`
+- **Structure prediction** → [[AlphaFold and structure prediction]] `W6`
+- **Supervised learning** → [[Machine learning basics]] `W6`
+- **Support vector machine** → [[Machine learning basics]] `W6`
+- **Surface tension** → [[Capillarity]] `W1`
+- **Sustainable protein** → [[Self-assembly and protein materials]] `W3`
+- **SVM** → [[Machine learning basics]] `W6`
+- **Swim or wait** → [[Diffusion]] `W1`
+- **Synonymous mutation** → [[Mutations and their effects]] `W4`
+- **Synthetic biology** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Synthetic biology and microbial biotechnology** → [[Synthetic biology and microbial biotechnology]] `W5`
+
+## T
+- **Taq polymerase** → [[Adaptive laboratory evolution]] `W4`
+- **Taq polymerase** → [[PCR and sequencing]] `W2`
+- **Tasmanian tiger** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Taxol** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Tertiary structure** → [[Protein structure levels]] `W3`
+- **Test set** → [[Machine learning basics]] `W6`
+- **Thermodynamic imperative** → [[Dissipative structures]] `W1`
+- **Thermostable enzymes** → [[Adaptive laboratory evolution]] `W4`
+- **Three domains** → [[LUCA and the tree of life]] `W4`
+- **Three-letter code** → [[Amino acids]] `W3`
+- **Thylacine** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Train validation test split** → [[Machine learning basics]] `W6`
+- **Training set** → [[Machine learning basics]] `W6`
+- **Transcription** → [[Central dogma]] `W2`
+- **Transcription factor** → [[Gene regulation]] `W2`
+- **Transcription factors** → [[Gene regulation]] `W2`
+- **Transcriptome** → [[Information content and cell sizes]] `W2`
+- **Transcriptomics** → [[Big data in biology]] `W6`
+- **Transduction** → [[Microbial evolution and heterogeneity]] `W5`
+- **Transfer learning** → [[Deep learning architectures]] `W6`
+- **Transformation** → [[Microbial evolution and heterogeneity]] `W5`
+- **Transformer** → [[Deep learning architectures]] `W6`
+- **Transformers** → [[Deep learning architectures]] `W6`
+- **Transition** → [[Mutations and their effects]] `W4`
+- **Translate RNA** → [[Genetic code and codon table]] `W2`
+- **Translation** → [[Central dogma]] `W2`
+- **Translation accuracy** → [[Kinetic proofreading]] `W2`
+- **Transpiration** → [[Capillarity]] `W1`
+- **Transport processes** → [[Physical constraints and transport]] `W1`
+- **Transposon** → [[Sources of genetic variation]] `W4`
+- **Transversion** → [[Mutations and their effects]] `W4`
+- **Traps** → [[Exam calculation checklist]] `00`
+- **Tree height** → [[Capillarity]] `W1`
+- **Tree of life** → [[LUCA and the tree of life]] `W4`
+- **tRNA** → [[Central dogma]] `W2`
+- **Trophic downgrading** → [[Human impact, gene drives and de-extinction]] `W4`
+- **Turgor** → [[Osmotic pressure and turgor]] `W1`
+- **Turgor pressure** → [[Osmotic pressure and turgor]] `W1`
+- **Turing patterns** → [[Diffusion]] `W1`
+
+## U
+- **Ubiquitin** → [[Protein production]] `W3`
+- **UniProt** → [[Proteomics and databases]] `W6`
+- **Unit conversion** → [[Constants]] `00`
+- **Units** → [[Constants]] `00`
+- **Unsupervised learning** → [[Machine learning basics]] `W6`
+- **UV** → [[Mutagens]] `W4`
+
+## V
+- **V(D)J recombination** → [[Antibodies and nanobodies]] `W3`
+- **Validation set** → [[Machine learning basics]] `W6`
+- **van 't Hoff** → [[Osmotic pressure and turgor]] `W1`
+- **Vancomycin** → [[Antibiotic resistance]] `W5`
+- **Variable region** → [[Antibodies and nanobodies]] `W3`
+- **Venom** → [[Antibodies and nanobodies]] `W3`
+- **Virulence** → [[Antibiotic resistance]] `W5`
+- **Virus** → [[Viruses]] `W4`
+- **Viruses** → [[Viruses]] `W4`
+- **Viscosity** → [[Laminar flow]] `W1`
+- **Voltage-gated ion channels** → [[Voltage-gated ion channels]] `W3`
+
+## W
+- **W1 Overview** → [[W1 Overview]] `W1`
+- **W2 Overview** → [[W2 Overview]] `W2`
+- **W3 Overview** → [[W3 Overview]] `W3`
+- **W4 Overview** → [[W4 Overview]] `W4`
+- **W5 Overview** → [[W5 Overview]] `W5`
+- **W6 exam questions** → [[W6 official exam questions]] `W6`
+- **W6 official exam questions** → [[W6 official exam questions]] `W6`
+- **W6 Overview** → [[W6 Overview]] `W6`
+- **Wastewater treatment** → [[Synthetic biology and microbial biotechnology]] `W5`
+- **Water** → [[Requirements for life and water]] `W1`
+- **Water properties** → [[Constants]] `00`
+- **Week 1** → [[W1 Overview]] `W1`
+- **Week 2** → [[W2 Overview]] `W2`
+- **Week 3** → [[W3 Overview]] `W3`
+- **Week 4** → [[W4 Overview]] `W4`
+- **Week 5** → [[W5 Overview]] `W5`
+- **Week 6** → [[W6 Overview]] `W6`
+- **Western blot** → [[Antibodies and nanobodies]] `W3`
+- **What is life** → [[What is life]] `W1`
+- **Why bacteria evolve fast** → [[Microbial evolution and heterogeneity]] `W5`
+- **Why biology is hard for AI** → [[Big data in biology]] `W6`
+- **Why water is special** → [[Requirements for life and water]] `W1`
+- **Worm-like chain** → [[Entropic elasticity]] `W3`
+
+## X
+- **Xylem** → [[Capillarity]] `W1`
+
+## Y
+- **Yeast** → [[Microorganisms and prokaryotes]] `W5`
+
+## Z
+- **Zoonosis** → [[Viruses]] `W4`
